@@ -40,7 +40,7 @@
 
 5. Validate that the detectors were created, under the Alerts tab → Detectors, you should see a list of new detectors with the a prefix of your initials:
 
-*INSERT SCREENSHOT*
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1_l3-detectors.png)
 
 ---
 ## Step 3: Destroy all your hard work
