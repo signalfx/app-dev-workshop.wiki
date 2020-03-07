@@ -3,7 +3,7 @@
    cd ~/java-app
    curl -qsOL https://github.com/signalfx/signalfx-java-tracing/releases/download/v0.28.0-sfx8/signalfx-tracing.jar
    ./run-server.sh
-```
+   ```
 
 2. Make a simple request:
    ```
