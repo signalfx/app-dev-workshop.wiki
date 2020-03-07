@@ -1,6 +1,6 @@
 ## Step 1: Infrastructure setup complete, now let’s run our first fully monitored application!
 1. Switch to the Application instance (the one created in Lab #1) and change to the mypythonapp directory
-   ```
+   ```bash
    cd ~/mypythonapp
    ```
 
@@ -32,7 +32,7 @@
    ```
 
 3. Start the Python application by running the following command, replace `[YOUR_INITIALS]` to make your application unique.
-   ```
+   ```bash
    SIGNALFX_SERVICE_NAME=[YOUR_INITIALS]-saw-python-app sfx-py-trace ./demo.py & disown
    ```
 
@@ -41,12 +41,12 @@
 
 ## Step 2: Generate some Traces
 1. We will be using a really practical tool to simulate requests called Apache Benchmark or ab. But first let's make sure that the service we started before can actually accept requests, by running the following command:
-   ```
+   ```bash
    curl -XPOST -d'Hello, world' -H'Content-Type:text/plain' http://localhost:5000/echo
    ```
 
    You should get something like:
-   ```
+   ```bash
    795cf220f0ee0afa:7a1f10140ad14024:4a81cc4098335da:3 rwc-saw-python-app.convert_response
    127.0.0.1 - - [04/Nov/2019 15:07:24] "POST /echo HTTP/1.1" 200 -
    ```
