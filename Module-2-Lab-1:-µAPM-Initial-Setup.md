@@ -1,48 +1,43 @@
-Before We Start - SignalFx Org Access
-An organisation needs to be pre-provisioned as a µAPM entitlement is required for the purposes of this module. Please contact someone from SignalFx to get a trial instance with µAPM enabled if you don’t have one already.
+## Before We Start - SignalFx Org Access
+_An organisation needs to be pre-provisioned as a µAPM entitlement is required for the purposes of this module. Please contact someone from SignalFx to get a trial instance with µAPM enabled if you don’t have one already._
 
-To check if you have an organisation with µAPM enabled, just login to SignalFx and check that you have the µAPM tab on the top navbar next to Dashboards.
-
-
-Step 1: Create an instance with Multipass and deploy the SmartGateway
-If you have executed Module 1 of this workshop, then skip the multipass installation and zip download as you already have this, and go straight to Step#1.4
+_To check if you have an organisation with µAPM enabled, just login to SignalFx and check that you have the µAPM tab on the top navbar next to Dashboards._
 
 
+## Step 1: Create an instance with Multipass and deploy the SmartGateway
+1. If you have executed Module 1 of this workshop, then skip the multipass installation and zip download as you already have this, and go straight to Step#1.4
 
-Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via brew, e.g. > brew install multipass
+2. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via brew, e.g. > brew install multipass
 
-Obtain your Access Token (and take note of your Realm from under My Profile) in the SignalFx UI
+3. Obtain your Access Token (and take note of your Realm from under My Profile) in the SignalFx UI
 
- 
+4. Download the Streaming Analytics Workshop master zip file and unzip it
+   ```
+   curl -LO https://github.com/signalfx/streaming-analytics-workshop/archive/master.zip
+   unzip master.zip
+   ```
 
- 
+5. Change into the streaming-analytics-workshop-master directory
+   ```
+   cd streaming-analytics-workshop-master
+   ```
 
-Download the Streaming Analytics Workshop master zip file and unzip it
+6. Edit cloud-init-smart-gateway.yaml and on line #11 replace ACCESS_TOKEN with your SignalFx token, REALM with the SignalFx realm you are running in, HOSTNAME with YOUR_INITIALS-sg and CLUSTER_NAME with YOUR_INITIALS-sg-cluster. NOTE: The hostname defined here will be the same hostname that we will use to launch the instance in Step #1.6
+   ```yaml
+   #cloud-config
+   package_update: true
+   package_upgrade: true
 
-curl -LO https://github.com/signalfx/streaming-analytics-workshop/archive/master.zip
-unzip master.zip
-BASH
-
-Change into the streaming-analytics-workshop-master directory
-
-cd streaming-analytics-workshop-master
-BASH
-
-Edit cloud-init-smart-gateway.yaml and on line #11 replace ACCESS_TOKEN with your SignalFx token, REALM with the SignalFx realm you are running in, HOSTNAME with YOUR_INITIALS-sg and CLUSTER_NAME with YOUR_INITIALS-sg-cluster. NOTE: The hostname defined here will be the same hostname that we will use to launch the instance in Step #1.6
-
-#cloud-config
-package_update: true
-package_upgrade: true
-
-runcmd:
- - 'curl https://raw.githubusercontent.com/signalfx/streaming-analytics-workshop/master/etc/motd -o /etc/motd'
- - 'curl https://raw.githubusercontent.com/signalfx/streaming-analytics-workshop/master/smart-gateway/install.sh -o /home/ubuntu/smartgateway-install.sh'
- - chown ubuntu:ubuntu /home/ubuntu/smartgateway-install.sh
- - chmod 755 /home/ubuntu/smartgateway-install.sh
- # Replace ACCESS_TOKEN, REALM, HOSTNAME & CLUSTER_NAME accordingly
- - ./home/ubuntu/smartgateway-install.sh ACCESS_TOKEN REALM HOSTNAME CLUSTER_NAME
+   runcmd:
+    - 'curl https://raw.githubusercontent.com/signalfx/streaming-analytics-workshop/master/etc/motd -o /etc/motd'
+    - 'curl https://raw.githubusercontent.com/signalfx/streaming-analytics-workshop/master/smart-gateway/install.sh -o /home/ubuntu/smartgateway-install.sh'
+    - chown ubuntu:ubuntu /home/ubuntu/smartgateway-install.sh
+    - chmod 755 /home/ubuntu/smartgateway-install.sh
+    # Replace ACCESS_TOKEN, REALM, HOSTNAME & CLUSTER_NAME accordingly
+    - ./home/ubuntu/smartgateway-install.sh ACCESS_TOKEN REALM HOSTNAME CLUSTER_NAME
 YML
-
+   ```
+   
 Now we can start up the SmartGateway instance, replacing YOUR_INITIALS accordingly.
 
 multipass launch --name YOUR_INITIALS-sg --cloud-init cloud-init-smart-gateway.yaml
