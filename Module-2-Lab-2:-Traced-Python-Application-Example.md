@@ -93,4 +93,4 @@ You go to a trace by clicking on it:
 Also, you can try sending more tests or changing the payload of the tests to see how fast the new tests are ingested and analyzed in SignalFx.
 
 
-4. Once you finish, please proceed to Lab 3: Simple Java auto-instrumentation
+4. Once you finish, please proceed to [Lab 3: Simple Java auto-instrumentation](https://github.com/signalfx/app-dev-workshop/wiki/Module-2-Lab-3:-Simple-Java-auto-instrumentation)
