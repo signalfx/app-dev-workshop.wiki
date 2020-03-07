@@ -1,7 +1,7 @@
 ## Step 1: Initial setup
 1. Download and install Terraform for your platform - https://www.terraform.io/downloads.html (min. requirement v. 0.12.18)
 
-2. Download the SignalFx Jumpstart Terraform master zip file, unzip the file and change into the signalfx-jumpstart-master directory
+2. Download the SignalFx Jumpstart Terraform master zip file, unzip the file and change into the `signalfx-jumpstart-master` directory
    ```bash
    curl -LO https://github.com/signalfx/signalfx-jumpstart/archive/master.zip
    unzip master.zip
@@ -13,7 +13,7 @@
    terraform init -upgrade
    ```
 
-4. Create a new workspace (replace WORKSPACE_NAME with what you want your workspace to be called)
+4. Create a new workspace (replace `WORKSPACE_NAME` with what you want your workspace to be called)
    ```bash
    terraform workspace new WORKSPACE_NAME
    ```
@@ -24,7 +24,7 @@
    terraform plan -var="access_token=abc123" -var="realm=us1" -var="sfx_prefix=[YOUR-INITIALS]"
    ```
 
-   Where access_token is the SignalFx Access Token and realm is either eu0, us1 or ap0
+   Where `access_token` is the SignalFx Access Token and realm is either `eu0`, `us1` or `ap0`
 
 3. If the plan executes successfully, we can go ahead and apply
    ```bash
