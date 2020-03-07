@@ -17,7 +17,7 @@
    ```
    terraform workspace new WORKSPACE_NAME
    ```
-
+---
 ## Step 2: Plan and apply the Terraform
 1. Review the execution plan. Replace `[YOUR-INITIALS]` e.g. `-var=”sfx_prefix=RWC”`
    ```
@@ -42,6 +42,7 @@
 
 *INSERT SCREENSHOT*
 
+---
 ## Step 3: Destroy all your hard work
 1. You will first need to ensure you are in the correct workspace (replace WORKSPACE_NAME with the name created in Step #1.4)
    ```
@@ -52,7 +53,7 @@
    ```
    terraform destroy -var="access_token=abc123" -var="realm=us1"
    ```
-
+---
 ## Step 4: Upgrade the SignalFx Provider
 1. To upgrade to the latest version of the SignalFx Terraform Provider
    ```
