@@ -24,17 +24,36 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
 
 6. Edit cloud-init-smart-gateway.yaml and on line #11 replace ACCESS_TOKEN with your SignalFx token, REALM with the SignalFx realm you are running in, HOSTNAME with YOUR_INITIALS-sg and CLUSTER_NAME with YOUR_INITIALS-sg-cluster. NOTE: The hostname defined here will be the same hostname that we will use to launch the instance in Step #1.6
    ```yaml
-   #cloud-config
-   package_update: true
-   package_upgrade: true
+#cloud-config
+package_update: true
+package_upgrade: true
 
-   runcmd:
-    - 'curl https://raw.githubusercontent.com/signalfx/streaming-analytics-workshop/master/etc/motd -o /etc/motd'
-    - 'curl https://raw.githubusercontent.com/signalfx/streaming-analytics-workshop/master/smart-gateway/install.sh -o /home/ubuntu/smartgateway-install.sh'
-    - chown ubuntu:ubuntu /home/ubuntu/smartgateway-install.sh
-    - chmod 755 /home/ubuntu/smartgateway-install.sh
-    # Replace ACCESS_TOKEN, REALM, HOSTNAME & CLUSTER_NAME accordingly
-    - ./home/ubuntu/smartgateway-install.sh ACCESS_TOKEN REALM HOSTNAME CLUSTER_NAME
+write_files:
+ - content: |
+      [Unit]
+      Description=SignalFx Smart Gateway
+      After=network.target
+      [Service]
+      ExecStart=/usr/local/bin/smart-gateway --configfile /var/lib/gateway/etc/gateway.conf
+      KillMode=mixed
+      Restart=on-failure
+      Type=simple
+      User=root
+      Group=root
+      [Install]
+      WantedBy=multi-user.target
+   path: /lib/systemd/system/smart-gateway.service
+   permissons: '0644'
+runcmd:
+ - 'curl https://raw.githubusercontent.com/signalfx/app-dev-workshop/master/etc/motd -o /etc/motd'
+ - 'curl https://raw.githubusercontent.com/signalfx/app-dev-workshop/master/smart-gateway/install.sh -o /home/ubuntu/smartgateway-install.sh'
+ - chown ubuntu:ubuntu /home/ubuntu/smartgateway-install.sh
+ - chmod 755 /home/ubuntu/smartgateway-install.sh
+ # Replace ACCESS_TOKEN, REALM, HOSTNAME & CLUSTER_NAME accordingly
+ - ./home/ubuntu/smartgateway-install.sh ACCESS_TOKEN REALM HOSTNAME CLUSTER_NAME
+ - systemctl enable smart-gateway.service
+ - systemctl daemon-reload
+ - systemctl restart smart-gateway
    ```
    
 7. Now we can start up the SmartGateway instance, replacing YOUR_INITIALS accordingly.
