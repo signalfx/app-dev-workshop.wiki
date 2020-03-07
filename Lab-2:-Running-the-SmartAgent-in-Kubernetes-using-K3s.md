@@ -1,0 +1,188 @@
+Step 1: Let’s bake some K8s 🍰
+Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via brew e.g. brew cask install multipass
+
+Download the Streaming Analytics Workshop master zip file, unzip the file and change into the streaming-analytics-workshop-master directory
+
+curl -LO https://github.com/signalfx/streaming-analytics-workshop/archive/master.zip
+unzip master.zip
+cd streaming-analytics-workshop-master
+ 
+
+Launch the Multipass instance which will run Kubernetes. Note: Use [YOUR-INITIALS]-k3s this is so the value of the instance hostname is unique e.g. rwc-k3s
+
+multipass launch --name [YOUR-INITIALS]-k3s --cloud-init cloud-init-k3s.yaml --cpus=2 --mem=2G
+ 
+
+Once the instance has been successfully created shell into it.
+
+multipass shell [YOUR-INITIALS]-k3s
+
+Step 2: I’ve got the key, I’ve got the secret 🔑
+You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You will then need to create a secret using kubectl and store it within Kubernetes.  You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select Organisation Settings → Access Tokens.  Expand the Default token, then click on Show Token to expose your token. Click the Copy button which will copy it to your clipboard.
+
+Create the secret and remember to replace <YOUR_ACCESS_TOKEN> with the one in your clipboard!
+
+kubectl create secret generic --from-literal access-token=<YOUR_ACCESS_TOKEN> signalfx-agent
+ 
+
+Confirm the secret was created by running kubectl get secrets, you should get an output similar to below
+
+kubectl get secrets
+ 
+
+NAME                  TYPE                                  DATA   AGE
+default-token-6dqkx   kubernetes.io/service-account-token   3      44m
+signalfx-agent        Opaque                                1      3s
+
+Step 3: Deploy an agent (not 007)! 🕷️- der
+Change into the signalfx-agent directory
+
+cd ~/workshop/k3s/signalfx-agent
+ubuntu@rwc-k3s:~/workshop/k3s/signalfx-agent$ ls -l
+total 20
+-rw-r--r-- 1 ubuntu ubuntu 1420 Jan 21 17:26 clusterrole.yaml
+-rw-r--r-- 1 ubuntu ubuntu  368 Jan 21 17:26 clusterrolebinding.yaml
+-rw-r--r-- 1 ubuntu ubuntu 3205 Jan 21 17:26 configmap.yaml
+-rw-r--r-- 1 ubuntu ubuntu 2281 Jan 21 17:26 daemonset.yaml
+-rw-r--r-- 1 ubuntu ubuntu  162 Jan 21 17:26 serviceaccount.yaml
+ 
+
+Edit configmap.yaml and update the following settings:
+
+signalFxRealm parameter on line #13 to match the Realm for your SignalFx account, the default is us1.  You can confirm which Realm you using from the 'My Profile' page in the SignalFx UI.
+
+kubernetes_cluster parameter on line #26 -  This will be the name of the Kubernetes Cluster displayed in the SignalFx UI - Note: Use [YOUR-INITIALS]
+
+SFX-WORKSHOP, this is so the value of the 
+
+kubernetes_cluster is unique
+
+---
+# Source: signalfx-agent/templates/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: signalfx-agent
+  labels:
+    app: signalfx-agent
+data:
+  agent.yaml: |
+    signalFxAccessToken: ${SFX_ACCESS_TOKEN}
+ 
+    signalFxRealm: us1
+ 
+    etcPath: /hostfs/etc
+    procPath: /hostfs/proc
+ 
+    intervalSeconds: 10
+ 
+    cluster: SFX-WORKSHOP
+ 
+    logging:
+      level: info
+ 
+    globalDimensions:
+      kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP
+ 
+    sendMachineID: false
+ 
+
+Apply the configuration to Kubernetes by running the cat *.yaml | kubectl apply -f -.  This will apply all the .yaml files contained within the directory, and you should see an output similar to below. Ensure all 5 files are reported as being created correctly
+
+cat *.yaml | kubectl apply -f -
+ 
+clusterrole.rbac.authorization.k8s.io/signalfx-agent created
+clusterrolebinding.rbac.authorization.k8s.io/signalfx-agent created
+configmap/signalfx-agent created
+daemonset.apps/signalfx-agent created
+serviceaccount/signalfx-agent created
+
+ 
+
+You can monitor the progress of the deployment by running kubectl get pods which should typically report a new pod is up and running after about 30 seconds, however if K3s needs to download the base image it can take sometimes take a couple of minutes.  Ensure the status is reported as Running before continuing.
+
+kubectl get pods
+ 
+NAME                   READY   STATUS    RESTARTS   AGE
+signalfx-agent-66tvr   1/1     Running   0          7s
+ 
+
+Ensure there are no errors tailing the logs from the Smart Agent pod. Replace the pod name, with the one discovered in Step #4 above.
+
+kubectl logs -f signalfx-agent-xxxx
+ 
+
+In the SignalFx UI, got to Dashboards → Kubernetes and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5m for these charts to update as they are 5m resolution charts). Use the dashboard filter to narrow down to your K8s cluster e.g. kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP
+
+
+Step 4: Start your NGINX! 🏎️
+Change into the nginx directory
+
+cd ~/workshop/k3s/nginx
+ubuntu@rwc-k3s:~/workshop/k3s/nginx$ ls -l
+total 8
+-rw-r--r-- 1 ubuntu ubuntu  609 Jan 21 17:26 nginx-deployment.yaml
+-rw-r--r-- 1 ubuntu ubuntu 2153 Jan 21 17:26 nginx.conf
+ 
+
+Create a the NGINX configmap
+
+kubectl create configmap nginxconfig --from-file=nginx.conf
+ 
+
+Create the NGINX deployment
+
+kubectl create -f nginx-deployment.yaml
+ 
+
+Validate the deployment has been successful and that the NGINX pods are running
+
+kubectl get pods
+
+NAME                               READY   STATUS    RESTARTS   AGE
+signalfx-agent-n7nz2               1/1     Running   0          11m
+nginx-deployment-f96cf6966-jhmjp   1/1     Running   0          4m28s
+nginx-deployment-f96cf6966-459vf   1/1     Running   0          4m28s
+nginx-deployment-f96cf6966-vrnfc   1/1     Running   0          4m28s
+nginx-deployment-f96cf6966-7z4tm   1/1     Running   0          4m28s
+ 
+
+Next we need to expose port 80 (HTTP)
+
+kubectl create service nodeport nginx --tcp=80:80
+service/nginx created
+ 
+
+Run kubectl get svc then make a note of the port number allocated to NGINX (the 3xxxx port)
+
+kubectl get svc
+
+NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP        9m3s
+nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
+ 
+
+Using the 3xxxx port reported from Step #6 above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+
+ab -n1000 -c20 http://localhost:3xxxx//
+ 
+This is ApacheBench, Version 2.3 <$Revision: 1826891 $>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+ 
+Benchmarking localhost (be patient)
+Completed 100 requests
+...
+Completed 1000 requests
+Finished 1000 requests
+ 
+Server Software:        nginx/1.8.1
+Server Hostname:        localhost
+Server Port:            30995...
+ 
+
+Validate you are seeing metrics in the UI by going to Dashboards → NGINX → NGINX Servers
+
+ 
+
+Once you are finished please proceed to Lab 3: Monitoring as Code: Detectors
