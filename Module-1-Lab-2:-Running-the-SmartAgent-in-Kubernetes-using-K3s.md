@@ -17,6 +17,7 @@
    ```bash
    multipass shell [YOUR-INITIALS]-k3s
    ```
+---
 
 ## Step 2: I’ve got the key, I’ve got the secret 🔑
 You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You will then need to create a secret using kubectl and store it within Kubernetes.  You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select Organisation Settings → Access Tokens.  Expand the Default token, then click on Show Token to expose your token. Click the Copy button which will copy it to your clipboard.
@@ -36,6 +37,7 @@ default-token-6dqkx   kubernetes.io/service-account-token   3      44m
 signalfx-agent        Opaque                                1      3s
 
 ---
+
 ## Step 3: Deploy an agent (not 007)! 🕷️- der
 1. Change into the signalfx-agent directory
    ```bash
