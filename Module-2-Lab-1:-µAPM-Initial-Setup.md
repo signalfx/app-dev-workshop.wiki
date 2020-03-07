@@ -35,22 +35,24 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
     - chmod 755 /home/ubuntu/smartgateway-install.sh
     # Replace ACCESS_TOKEN, REALM, HOSTNAME & CLUSTER_NAME accordingly
     - ./home/ubuntu/smartgateway-install.sh ACCESS_TOKEN REALM HOSTNAME CLUSTER_NAME
-YML
    ```
    
-Now we can start up the SmartGateway instance, replacing YOUR_INITIALS accordingly.
+7. Now we can start up the SmartGateway instance, replacing YOUR_INITIALS accordingly.
+   ```
+   multipass launch --name YOUR_INITIALS-sg --cloud-init cloud-init-smart-gateway.yaml
+   ```
 
-multipass launch --name YOUR_INITIALS-sg --cloud-init cloud-init-smart-gateway.yaml
-BASH
+8. Find out which IP address has been assigned for the newly created instance and make a note of the IPv4 address that has been assigned.
+   ```
+   multipass list
+   ```
 
-Find out which IP address has been assigned for the newly created instance and make a note of the IPv4 address that has been assigned.
+   ```
+   Name                    State             IPv4             Image
+   rwc-sg                  Running           192.168.64.30    Ubuntu 18.04 LTS
+   ```
 
-multipass list
-Name                    State             IPv4             Image
-rwc-sg                  Running           192.168.64.30    Ubuntu 18.04 LTS
-BASH
-
-Shell into the newly created Smart-Gateway instance. Please use your initials to prefix 
+9. Shell into the newly created Smart-Gateway instance. Please use your initials to prefix 
 
 sg
 
