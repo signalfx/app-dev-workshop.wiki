@@ -38,7 +38,7 @@
 
    **IMPORTANT:** After running this code, hit the enter key in your keyboard to get out of the process and continue with the following steps. Don't worry, your python app will continue running in the background.
 
-
+---
 ## Step 2: Generate some Traces
 1. We will be using a really practical tool to simulate requests called Apache Benchmark or ab. But first let's make sure that the service we started before can actually accept requests, by running the following command:
    ```bash
@@ -65,7 +65,7 @@
 
    This will create 20 concurrent connections to our localhost python app, and it will post the data 1000 times.
 
-
+---
 ## Step 3: Visualizing the Data
 1. Over in SignalFx, under the Built-In Dashboard Groups, you will see a Smart Gateway Dashboard group. Go to the Cluster(s) Dashboard:
 
@@ -81,6 +81,7 @@
 
    If you want to know more about Traces, Spans, Metrics and Metadata, please follow this link. If everything goes according to plan, you should see in that dashboard, some numbers that represent the test we just did.
 
+---
 ## Step 4: Analyzing Traces
 1. Navigate to uAPM → Traces on the main toolbar, then ensure you have selected your cluster from the Cluster dropdown at the top left, you should see something like this:
 
