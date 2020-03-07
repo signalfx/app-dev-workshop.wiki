@@ -45,7 +45,7 @@
 ---
 ## Step 3: Destroy all your hard work
 1. You will first need to ensure you are in the correct workspace (replace `WORKSPACE_NAME` with the name created in _**Step #1.4**_)
-   ```bash
+   ```
    terraform workspace select WORKSPACE_NAME
    ```
 
