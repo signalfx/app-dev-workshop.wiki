@@ -38,23 +38,23 @@
    terraform apply -var="access_token=abc123" -var="realm=us1" -var="sfx_prefix=[YOUR-INITIALS]" -target=module.gcp
    ```
 
-5. Validate that the detectors were created, under the Alerts tab → Detectors, you should see a list of new detectors with the a prefix of your initials:
+5. Validate that the detectors were created, under the _**Alerts tab → Detectors**_, you should see a list of new detectors with the a prefix of your initials:
 
    ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1_l3-detectors.png)
 
 ---
 ## Step 3: Destroy all your hard work
-1. You will first need to ensure you are in the correct workspace (replace WORKSPACE_NAME with the name created in Step #1.4)
+1. You will first need to ensure you are in the correct workspace (replace `WORKSPACE_NAME` with the name created in _**Step #1.4**_)
    ```bash
    terraform workspace select WORKSPACE_NAME
    ```
 
-2. Destroy all Detectors and Dashboards that were previously applied. NOTE: The var=”sfx_prefix=[YOUR-INITIALS]” is not required!
+2. Destroy all Detectors and Dashboards that were previously applied. NOTE: The `var=”sfx_prefix=[YOUR-INITIALS]”` is not required!
    ```bash
    terraform destroy -var="access_token=abc123" -var="realm=us1"
    ```
 ---
-## Step 4: Upgrade the SignalFx Provider
+## Step 4: (Optional as already done in Step #1) Upgrade the SignalFx Provider
 1. To upgrade to the latest version of the SignalFx Terraform Provider
    ```bash
    terraform init -upgrade
