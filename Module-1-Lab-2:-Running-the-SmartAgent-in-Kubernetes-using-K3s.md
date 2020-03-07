@@ -122,7 +122,7 @@ signalfx-agent        Opaque                                1      3s
 
 ---
 ## Step 4: Start your NGINX! 🏎️
-Change into the nginx directory
+1. Change into the nginx directory
 
 cd ~/workshop/k3s/nginx
 ubuntu@rwc-k3s:~/workshop/k3s/nginx$ ls -l
@@ -131,17 +131,17 @@ total 8
 -rw-r--r-- 1 ubuntu ubuntu 2153 Jan 21 17:26 nginx.conf
  
 
-Create a the NGINX configmap
+2. Create a the NGINX configmap
 
 kubectl create configmap nginxconfig --from-file=nginx.conf
  
 
-Create the NGINX deployment
+3. Create the NGINX deployment
 
 kubectl create -f nginx-deployment.yaml
  
 
-Validate the deployment has been successful and that the NGINX pods are running
+4. Validate the deployment has been successful and that the NGINX pods are running
 
 kubectl get pods
 
@@ -153,13 +153,13 @@ nginx-deployment-f96cf6966-vrnfc   1/1     Running   0          4m28s
 nginx-deployment-f96cf6966-7z4tm   1/1     Running   0          4m28s
  
 
-Next we need to expose port 80 (HTTP)
+5. Next we need to expose port 80 (HTTP)
 
 kubectl create service nodeport nginx --tcp=80:80
 service/nginx created
  
 
-Run kubectl get svc then make a note of the port number allocated to NGINX (the 3xxxx port)
+6. Run kubectl get svc then make a note of the port number allocated to NGINX (the 3xxxx port)
 
 kubectl get svc
 
@@ -168,27 +168,27 @@ kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP        9m3s
 nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
  
 
-Using the 3xxxx port reported from Step #6 above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+7. Using the 3xxxx port reported from Step #6 above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+   ```
+   ab -n1000 -c20 http://localhost:3xxxx//
+   ```
 
-ab -n1000 -c20 http://localhost:3xxxx//
+   ```
+   This is ApacheBench, Version 2.3 <$Revision: 1826891 $>
+   Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+   Licensed to The Apache Software Foundation, http://www.apache.org/
  
-This is ApacheBench, Version 2.3 <$Revision: 1826891 $>
-Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
-Licensed to The Apache Software Foundation, http://www.apache.org/
+   Benchmarking localhost (be patient)
+   Completed 100 requests
+   ...
+   Completed 1000 requests
+   Finished 1000 requests
  
-Benchmarking localhost (be patient)
-Completed 100 requests
-...
-Completed 1000 requests
-Finished 1000 requests
- 
-Server Software:        nginx/1.8.1
-Server Hostname:        localhost
-Server Port:            30995...
- 
+   Server Software:        nginx/1.8.1
+   Server Hostname:        localhost
+   Server Port:            30995...
+   ```
 
-Validate you are seeing metrics in the UI by going to Dashboards → NGINX → NGINX Servers
-
- 
+8. Validate you are seeing metrics in the UI by going to Dashboards → NGINX → NGINX Servers
 
 Once you are finished please proceed to Lab 3: Monitoring as Code: Detectors
