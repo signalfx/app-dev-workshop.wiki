@@ -78,34 +78,36 @@ sudo sh /tmp/signalfx-agent.sh --realm YOUR_REALM YOUR_ACCESS_TOKEN
 BASH
 
 Once the Agent has installed edit sudo vi /etc/signalfx/agent.yaml and add the extraDimensions under the signalfx-metadata plugin. For the cluster parameter you will need to set it to exactly what was used for the SmartGateway installation above e.g. YOUR_INITIALS-sg-cluster. You do not need to restart the agent for this change to take effect.
-
-- type: collectd/signalfx-metadata
-  extraDimensions:
-    source: gateway
-    cluster: YOUR_INITIALS-sg-cluster
-YML
+   ```yaml
+   - type: collectd/signalfx-metadata
+     extraDimensions:
+       source: gateway
+       cluster: YOUR_INITIALS-sg-cluster
+   ```
 
 Once the installation and configuration is complete, validate the agent is running.
+   ```
+   signalfx-agent status
+   ```
 
-signalfx-agent status
-SignalFx Agent version:           4.18.3
-Agent uptime:                     3s
-Observers active:                 host
-Active Monitors:                  10
-Configured Monitors:              10
-Discovered Endpoint Count:        6
-Bad Monitor Config:               None
-Global Dimensions:                {host: rwc}
-Datapoints sent (last minute):    0
-Datapoints failed (last minute):  0
-Datapoints overwritten (total):   0
-Events Sent (last minute):        0
-Trace Spans Sent (last minute):   0
-Trace Spans overwritten (total):  0
-BASH
+   ```
+   SignalFx Agent version:           4.18.3
+   Agent uptime:                     3s
+   Observers active:                 host
+   Active Monitors:                  10
+   Configured Monitors:              10
+   Discovered Endpoint Count:        6
+   Bad Monitor Config:               None
+   Global Dimensions:                {host: rwc}
+   Datapoints sent (last minute):    0
+   Datapoints failed (last minute):  0
+   Datapoints overwritten (total):   0
+   Events Sent (last minute):        0
+   Trace Spans Sent (last minute):   0
+   Trace Spans overwritten (total):  0
+   ```
 
-
-Step 3: Create the Application instance with Multipass and deploy the SmartAgent
+## Step 3: Create the Application instance with Multipass and deploy the SmartAgent
 Open a new terminal and create a Multipass instance to host the application and the SmartAgent. We shall refer to this as the Application instance. Please use your initials to prefix 
 
 app
