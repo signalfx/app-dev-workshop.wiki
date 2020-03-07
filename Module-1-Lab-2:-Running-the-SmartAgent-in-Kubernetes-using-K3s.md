@@ -8,7 +8,7 @@
    cd streaming-analytics-workshop-master
    ```
 
-3. Launch the Multipass instance which will run Kubernetes. Note: Use [YOUR-INITIALS]-k3s this is so the value of the instance hostname is unique e.g. rwc-k3s
+3. Launch the Multipass instance which will run Kubernetes. **Note:** Use `[YOUR-INITIALS]-k3s` this is so the value of the instance hostname is unique e.g. `rwc-k3s`
    ```bash
    multipass launch --name [YOUR-INITIALS]-k3s --cloud-init cloud-init-k3s.yaml --cpus=2 --mem=2G
    ```
@@ -20,21 +20,23 @@
 ---
 
 ## Step 2: I’ve got the key, I’ve got the secret 🔑
-You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You will then need to create a secret using kubectl and store it within Kubernetes.  You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select Organisation Settings → Access Tokens.  Expand the Default token, then click on Show Token to expose your token. Click the Copy button which will copy it to your clipboard.
+1. You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You will then need to create a secret using `kubectl` and store it within Kubernetes.  You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select _**Organisation Settings → Access Tokens**_.  Expand the Default token, then click on _**Show Token**_ to expose your token. Click the _**Copy**_ button which will copy it to your clipboard.
 
-Create the secret and remember to replace <YOUR_ACCESS_TOKEN> with the one in your clipboard!
+2. Create the secret and remember to replace `<YOUR_ACCESS_TOKEN>` with the one in your clipboard!
+   ```
+   kubectl create secret generic --from-literal access-token=<YOUR_ACCESS_TOKEN> signalfx-agent
+   ```
 
-kubectl create secret generic --from-literal access-token=<YOUR_ACCESS_TOKEN> signalfx-agent
- 
+3. Confirm the secret was created by running `kubectl get secrets`, you should get an output similar to below
+   ```
+   kubectl get secrets
+   ```
 
-Confirm the secret was created by running kubectl get secrets, you should get an output similar to below
-
-kubectl get secrets
- 
-
-NAME                  TYPE                                  DATA   AGE
-default-token-6dqkx   kubernetes.io/service-account-token   3      44m
-signalfx-agent        Opaque                                1      3s
+   ```
+   NAME                  TYPE                                  DATA   AGE
+   default-token-6dqkx   kubernetes.io/service-account-token   3      44m
+   signalfx-agent        Opaque                                1      3s
+   ```
 
 ---
 
