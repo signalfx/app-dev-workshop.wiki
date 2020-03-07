@@ -59,7 +59,7 @@
    ```
 
 3. Save the file, and in the same directory, execute the following:
-   ```
+   ```bash
    ab -p post_data.json -T application/json -c20 -n1000 http://localhost:5000/echo
    ```
 
