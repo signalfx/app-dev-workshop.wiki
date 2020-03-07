@@ -5,7 +5,7 @@
    ```
 
 2. In order to see how the demonstration Python application has been instrumented using https://github.com/signalfx/signalfx-python-tracing type `more demo.py`
-   ```
+   ```python
    #!/usr/bin/env python
 
    from flask import Flask, make_response, request
