@@ -101,7 +101,7 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
        cluster: YOUR_INITIALS-sg-cluster
    ```
 
-Once the installation and configuration is complete, validate the agent is running.
+3. Once the installation and configuration is complete, validate the agent is running.
    ```
    signalfx-agent status
    ```
