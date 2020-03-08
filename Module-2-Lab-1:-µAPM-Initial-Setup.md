@@ -72,21 +72,17 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
    rwc-sg                  Running           192.168.64.30    Ubuntu 18.04 LTS
    ```
 
-9. Shell into the newly created Smart-Gateway instance. Please use your initials to prefix 
+9. Shell into the newly created Smart-Gateway instance. Please use your initials to prefix `sg` for the name of the instance.
+   ```
+   multipass shell YOUR_INITIALS-sg
+   ```
 
-sg
+10. Test the gateway is running and working with the following `curl` command
+    ```
+    curl -d'[]' -H'Content-Type:application/json' 127.0.0.1:8080/v1/trace
+    ```
 
- for the name of the instance.
-
-multipass shell YOUR_INITIALS-sg
-BASH
-
-Test the gateway is running and working with the following curl command
-
-curl -d'[]' -H'Content-Type:application/json' 127.0.0.1:8080/v1/trace
-BASH
-
-If result is "OK" we can continue, else validate the steps above.
+    If result is `"OK"` we can continue, else validate the steps above.
 
 ---
 
