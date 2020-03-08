@@ -3,6 +3,7 @@ _An organisation needs to be pre-provisioned as a µAPM entitlement is required 
 
 _To check if you have an organisation with µAPM enabled, just login to SignalFx and check that you have the µAPM tab on the top navbar next to Dashboards._
 
+---
 
 ## Step 1: Create an instance with Multipass and deploy the SmartGateway
 1. If you have executed Module 1 of this workshop, then skip the multipass installation and zip download as you already have this, and go straight to Step#1.4
@@ -87,9 +88,9 @@ BASH
 
 If result is "OK" we can continue, else validate the steps above.
 
+---
 
-
-Step 2: Deploy the SmartAgent in the SmartGateway instance to monitor the SmartGateway (now that’s a really smart instance!)
+## Step 2: Deploy the SmartAgent in the SmartGateway instance to monitor the SmartGateway (now that’s a really smart instance!)
 Remaining in the shell for the SmartGateway instance, next we need to install a SmartAgent to monitor SmartGateway. Using the same ACCESS_TOKEN that was used in Step #1 above.
 
 curl -sSL https://dl.signalfx.com/signalfx-agent.sh > /tmp/signalfx-agent.sh
@@ -125,6 +126,8 @@ Once the installation and configuration is complete, validate the agent is runni
    Trace Spans Sent (last minute):   0
    Trace Spans overwritten (total):  0
    ```
+
+---
 
 ## Step 3: Create the Application instance with Multipass and deploy the SmartAgent
 Open a new terminal and create a Multipass instance to host the application and the SmartAgent. We shall refer to this as the Application instance. Please use your initials to prefix 
@@ -174,8 +177,9 @@ Trace Spans Sent (last minute):   0
 Trace Spans overwritten (total):  0
 BASH
 
+---
 
-Step 4: Update the Application instance to accept traces and to send traces to the SmartGateway
+## Step 4: Update the Application instance to accept traces and to send traces to the SmartGateway
 Remaining in the Application instance, edit sudo vi /etc/signalfx/cluster with the cluster name used in the SmartGateway configuration from Step #1 e.g. YOUR_INITIALS-sg-cluster
 
 Edit /etc/signalfx/agent.yaml and add traceEndpointUrl parameter and value just before intervalSeconds parameter. Please use the IP address from Step #1.7.
@@ -196,8 +200,9 @@ BASH
 
 If result is "OK" we can continue, else validate the steps above.
 
+---
 
-Step 5: Confirm the SignalFx Agents have been installed correctly and are sending data back to our platform
+## Step 5: Confirm the SignalFx Agents have been installed correctly and are sending data back to our platform
 Navigate to the Infrastructure Tab within the SignalFx UI, and then select Hosts (Smart Agent / collectd) from the navigation pane on the left
 
 In the Filter at the top of the main page, enter host:<your initials>*  (notice the * at the end), to only display your VMs which should have a hostname starting with your initials.
@@ -206,11 +211,9 @@ Select the System Metrics option
 
 You should now have a heat map with two squares representing your two hosts, plus a selection of charts showing their metrics. This confirms the SignalFx Agent is installed correctly on each VM.
 
- 
+---
 
-
-
-Step 6: Confirm the Smart Gateway has been installed correctly and is sending data back to our platform
+## Step 6: Confirm the Smart Gateway has been installed correctly and is sending data back to our platform
 Navigate to the Dashboards tab within the SignalFx UI, and then enter smart into the search box to quickly find the Smart Gateway Dashboard Group.
 
 Select the Cluster(s) dashboard to open it.
@@ -218,7 +221,5 @@ Select the Cluster(s) dashboard to open it.
 Select your cluster name from the Cluster Override dropdown in the tool bar.
 
 You should now see a display similar to below showing your Smart Gateway Heat Map, and its Activity, which should be minimal at this time.
-
-
 
 Once you finish, please proceed to Lab 2: Traced Python Application Example
