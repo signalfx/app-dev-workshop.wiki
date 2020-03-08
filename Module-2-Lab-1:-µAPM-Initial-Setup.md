@@ -91,13 +91,13 @@ If result is "OK" we can continue, else validate the steps above.
 ---
 
 ## Step 2: Deploy the SmartAgent in the SmartGateway instance to monitor the SmartGateway (now that’s a really smart instance!)
-Remaining in the shell for the SmartGateway instance, next we need to install a SmartAgent to monitor SmartGateway. Using the same ACCESS_TOKEN that was used in Step #1 above.
+1. Remaining in the shell for the SmartGateway instance, next we need to install a SmartAgent to monitor SmartGateway. Using the same `ACCESS_TOKEN` that was used in **Step #1** above.
+   ```bash
+   curl -sSL https://dl.signalfx.com/signalfx-agent.sh > /tmp/signalfx-agent.sh
+   sudo sh /tmp/signalfx-agent.sh --realm YOUR_REALM YOUR_ACCESS_TOKEN
+   ```
 
-curl -sSL https://dl.signalfx.com/signalfx-agent.sh > /tmp/signalfx-agent.sh
-sudo sh /tmp/signalfx-agent.sh --realm YOUR_REALM YOUR_ACCESS_TOKEN
-BASH
-
-Once the Agent has installed edit sudo vi /etc/signalfx/agent.yaml and add the extraDimensions under the signalfx-metadata plugin. For the cluster parameter you will need to set it to exactly what was used for the SmartGateway installation above e.g. YOUR_INITIALS-sg-cluster. You do not need to restart the agent for this change to take effect.
+2. Once the Agent has installed edit `sudo vi /etc/signalfx/agent.yaml` and add the `extraDimensions` under the `signalfx-metadata` plugin. For the cluster parameter you will need to set it to exactly what was used for the SmartGateway installation above e.g. `YOUR_INITIALS-sg-cluster`. You do not need to restart the agent for this change to take effect.
    ```yaml
    - type: collectd/signalfx-metadata
      extraDimensions:
@@ -130,52 +130,54 @@ Once the installation and configuration is complete, validate the agent is runni
 ---
 
 ## Step 3: Create the Application instance with Multipass and deploy the SmartAgent
-Open a new terminal and create a Multipass instance to host the application and the SmartAgent. We shall refer to this as the Application instance. Please use your initials to prefix 
+1. Open a new terminal and create a Multipass instance to host the application and the SmartAgent. We shall refer to this as the Application instance. Please use your initials to prefix `app` for the name of the instance.
+   ```
+   multipass launch --name YOUR_INITIALS-app --cloud-init cloud-init-application.yaml
+   ```
 
-app
+2. Find out which IP address has been assigned for the newly created instance and make a note of the IPv4 address that has been assigned.
+   ```
+   multipass list
+   ```
 
- for the name of the instance.
+   ```
+   Name                    State             IPv4             Image
+   rwc-app                 Running           192.168.64.31    Ubuntu 18.04 LTS
+   rwc-sg                  Running           192.168.64.30    Ubuntu 18.04 LTS
+   ```
 
-multipass launch --name YOUR_INITIALS-app --cloud-init cloud-init-application.yaml
-BASH
+3. Once the instance has been successfully created shell into it.
+   ```
+   multipass shell YOUR_INITIALS-app
+   ```
 
-Find out which IP address has been assigned for the newly created instance and make a note of the IPv4 address that has been assigned.
+4. Next we need to install the SmartAgent itself using the same `ACCESS_TOKEN` that was used in **Step #1** above.
+   ```bash
+   curl -sSL https://dl.signalfx.com/signalfx-agent.sh > /tmp/signalfx-agent.sh
+   sudo sh /tmp/signalfx-agent.sh --realm YOUR_REALM YOUR_ACCESS_TOKEN
+   ```
 
-multipass list
-Name                    State             IPv4             Image
-rwc-app                 Running           192.168.64.31    Ubuntu 18.04 LTS
-rwc-sg                  Running           192.168.64.30    Ubuntu 18.04 LTS
-BASH
+5. Once the installation is complete, validate the agent is running.
+   ```
+   signalfx-agent status
+   ```
 
-Once the instance has been successfully created shell into it.
-
-multipass shell YOUR_INITIALS-app
-BASH
-
-Next we need to install the SmartAgent itself using the same ACCESS_TOKEN that was used in Step #1 above.
-
-curl -sSL https://dl.signalfx.com/signalfx-agent.sh > /tmp/signalfx-agent.sh
-sudo sh /tmp/signalfx-agent.sh --realm YOUR_REALM YOUR_ACCESS_TOKEN
-BASH
-
-Once the installation is complete, validate the agent is running.
-
-signalfx-agent status
-SignalFx Agent version:           4.18.3
-Agent uptime:                     3s
-Observers active:                 host
-Active Monitors:                  10
-Configured Monitors:              10
-Discovered Endpoint Count:        6
-Bad Monitor Config:               None
-Global Dimensions:                {host: rwc}
-Datapoints sent (last minute):    0
-Datapoints failed (last minute):  0
-Datapoints overwritten (total):   0
-Events Sent (last minute):        0
-Trace Spans Sent (last minute):   0
-Trace Spans overwritten (total):  0
-BASH
+   ```
+   SignalFx Agent version:           4.18.3
+   Agent uptime:                     3s
+   Observers active:                 host
+   Active Monitors:                  10
+   Configured Monitors:              10
+   Discovered Endpoint Count:        6
+   Bad Monitor Config:               None
+   Global Dimensions:                {host: rwc}
+   Datapoints sent (last minute):    0
+   Datapoints failed (last minute):  0
+   Datapoints overwritten (total):   0
+   Events Sent (last minute):        0
+   Trace Spans Sent (last minute):   0
+   Trace Spans overwritten (total):  0
+   ```
 
 ---
 
