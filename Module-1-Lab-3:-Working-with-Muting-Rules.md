@@ -1,64 +1,23 @@
-There are times when you, for a period of time, don't want to be disturbed by notifications for some non critical alerts.
-For that you can use muting rules in SignalFx. Let's create one!
+There are times when you, for a period of time, don't want to be disturbed by notifications for some non critical alerts. For that you can use muting rules in SignalFx. Let's create one!
 
-Hover over ALERTS in the menu and then on Detectors
+1. Hover over ALERTS in the menu and then on Detectors
 
- 
+2. If you created an alert detector in "Working with Detectors" you can click on the three dots (...) on the far right and click on Create Muting Rule...
 
- 
+3. In the Muting Rule window check Mute Indefinitely. This will mute the rule permanently, let's say for maintenance windows, until you come back here and uncheck this box.
 
-If you created an alert detector in "Working with Detectors" you can click on the three dots (...) on the far right and click on Create Muting Rule...
+4. Click Next and in the new window read the muting rule setup
 
- 
+5. Click on Mute Indefinitely to confirm. You won't be receiving any email notifications from you alert detector until you resume notifications again.
 
- 
+6. To Resume notifications, hover over ALERTS in the top menu and click on Muting Rules. You will see the name of the detector you muted notifications for under Detector.
 
-In the Muting Rule window check Mute Indefinitely
-This will mute the rule permanently, let's say for maintenance windows, until you come back here and uncheck this box
+7. Click on the thee dots (...) on the far right 
 
- 
+8. Click on Resume Notifications
 
- 
+9. Click on Resume to confirm and resume notifications for this detector
 
-Click Next and in the new window read the muting rule setup
+10. **Congratulations!** You have now resumed your alert notifications!
 
-Click on Mute Indefinitely to confirm
-You won't be receiving any email notifications from you alert detector until you resume notifications again.
-
- 
-
- 
-
-To Resume notifications:
-
-Hover over ALERTS in the top menu and click on Muting Rules
-You will see the name of the detector you muted notifications for under Detector.
-
-Click on the thee dots (...) on the far right 
-
-Click on Resume Notifications
-
- 
-
- 
-
-Click on Resume to confirm and resume notifications for this detector
-
- 
-
- 
-
- 
-
-Congratulations! You have now resumed your alert notifications!
-
-
-
-
-
-
-
-
-
-
-Once you finish with this Lab, please proceed to Lab 2
+Once you finish with this Lab, please proceed to Lab 4
