@@ -1,11 +1,11 @@
 ## Step 1: Let’s bake some K8s 🍰
 1. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via brew e.g. brew cask install multipass
 
-2. Download the Streaming Analytics Workshop master zip file, unzip the file and change into the streaming-analytics-workshop-master directory
+2. Download the App Dev Workshop master zip file, unzip the file and change into the app-dev-workshop-master directory
    ```bash
-   curl -LO https://github.com/signalfx/streaming-analytics-workshop/archive/master.zip
+   curl -LO https://github.com/signalfx/app-dev-workshop/archive/master.zip
    unzip master.zip
-   cd streaming-analytics-workshop-master
+   cd app-dev-workshop-master
    ```
 
 3. Launch the Multipass instance which will run Kubernetes. **Note:** Use `[YOUR-INITIALS]-k3s` this is so the value of the instance hostname is unique e.g. `rwc-k3s`
@@ -180,7 +180,7 @@
    nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
    ```
 
-7. Using the 3xxxx port reported from Step #6 above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+7. Using the 3xxxx port reported from **Step #6** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
    ```
    ab -n1000 -c20 http://localhost:3xxxx//
    ```
@@ -201,6 +201,6 @@
    Server Port:            30995...
    ```
 
-8. Validate you are seeing metrics in the UI by going to Dashboards → NGINX → NGINX Servers
+8. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_
 
 Once you are finished please proceed to [Lab 3: Monitoring as Code with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-3:-Monitoring-as-Code-with-Detectors)
