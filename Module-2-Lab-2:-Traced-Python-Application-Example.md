@@ -33,7 +33,8 @@
 
 3. Start the Python application by running the following command, replace `[YOUR_INITIALS]` to make your application unique.
    ```bash
-   SIGNALFX_SERVICE_NAME=[YOUR_INITIALS]-saw-python-app sfx-py-trace ./demo.py & disown
+   SIGNALFX_SERVICE_NAME=[YOUR_INITIALS]-app-dev
+-python-app sfx-py-trace ./demo.py & disown
    ```
 
    **IMPORTANT:** After running this code, hit the enter key in your keyboard to get out of the process and continue with the following steps. Don't worry, your python app will continue running in the background.
@@ -47,7 +48,7 @@
 
    You should get something like:
    ```bash
-   795cf220f0ee0afa:7a1f10140ad14024:4a81cc4098335da:3 rwc-saw-python-app.convert_response
+   795cf220f0ee0afa:7a1f10140ad14024:4a81cc4098335da:3 rwc-app-dev-python-app.convert_response
    127.0.0.1 - - [04/Nov/2019 15:07:24] "POST /echo HTTP/1.1" 200 -
    ```
 
@@ -55,7 +56,7 @@
 
 2. Now that we know we can call our service, let's run ab to simulate load and start generating traces that our Smart Gateway can capture and send to the SignalFx platform. Confirm a file named `~/mypythonapp/post_data.json` exists and has the following inside:
    ```
-   "Hello from the SAW Workshop!"
+   "Hello from the App Dev Workshop!"
    ```
 
 3. Save the file, and in the same directory, execute the following:
