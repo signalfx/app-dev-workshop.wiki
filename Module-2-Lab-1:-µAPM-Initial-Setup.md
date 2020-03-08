@@ -12,15 +12,15 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
 
 3. Obtain your Access Token (and take note of your Realm from under My Profile) in the SignalFx UI
 
-4. Download the Streaming Analytics Workshop master zip file and unzip it
+4. Download the App Dev Workshop master zip file and unzip it
    ```
-   curl -LO https://github.com/signalfx/streaming-analytics-workshop/archive/master.zip
+   curl -LO https://github.com/signalfx/app-dev-workshop/archive/master.zip
    unzip master.zip
    ```
 
-5. Change into the streaming-analytics-workshop-master directory
+5. Change into the `app-dev-workshop-master` directory
    ```
-   cd streaming-analytics-workshop-master
+   cd app-dev-workshop-master
    ```
 
 6. Edit cloud-init-smart-gateway.yaml and on line #11 replace ACCESS_TOKEN with your SignalFx token, REALM with the SignalFx realm you are running in, HOSTNAME with YOUR_INITIALS-sg and CLUSTER_NAME with YOUR_INITIALS-sg-cluster. NOTE: The hostname defined here will be the same hostname that we will use to launch the instance in Step #1.6
