@@ -203,4 +203,4 @@
 
 8. Validate you are seeing metrics in the UI by going to Dashboards → NGINX → NGINX Servers
 
-Once you are finished please proceed to Lab 3: Monitoring as Code: Detectors
+Once you are finished please proceed to [Lab 3: Monitoring as Code with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-3:-Monitoring-as-Code-with-Detectors)
