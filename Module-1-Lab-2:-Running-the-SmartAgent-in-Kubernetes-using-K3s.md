@@ -1,5 +1,5 @@
 ## Step 1: Let’s bake some K8s 🍰
-1. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via brew e.g. brew cask install multipass
+1. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via `brew` e.g. `brew cask install multipass`
 
 2. Download the App Dev Workshop master zip file, unzip the file and change into the app-dev-workshop-master directory
    ```bash
