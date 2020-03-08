@@ -1,4 +1,3 @@
-## Step 1: Working with Dashboards, Charts and Metrics
 Logon to the SignalFx organisation you have been invited to
 
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
