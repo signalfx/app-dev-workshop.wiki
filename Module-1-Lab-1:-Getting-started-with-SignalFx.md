@@ -1,4 +1,4 @@
-Step 1: Working with Dashboards, Charts and Metrics
+## Step 1: Working with Dashboards, Charts and Metrics
 Logon to the SignalFx organisation you have been invited to
 
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
@@ -287,65 +287,11 @@ You will immediately be transported to the dashboard created under your selected
 
 Last but not least, we will change the dashboard's name, by clicking the ... icon on the top right and selecting Dashboard Info
 
- 
-
- 
-
- 
-
- 
-
 Congratulations! You have created your first chart and dashboard!
 
+---
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Step 2: Working with Detectors
+## Step 2: Working with Detectors
 Logon to your account in SignalFx, and click on DASHBOARDS in the menu.
 
 In DASHBOARDS click on your dashboard group (the one with your email address) and then on My Dashboard (or any other name you gave your chart in the previous step) 
@@ -476,9 +422,9 @@ Congrats! You have created your first alert detector and activated it!
 
 
 
+---
 
-
-Step 3: Working with Muting Rules
+## Step 3: Working with Muting Rules
 There are times when you, for a period of time, don't want to be disturbed by notifications for some non critical alerts.
 For that you can use muting rules in SignalFx. Let's create one!
 
