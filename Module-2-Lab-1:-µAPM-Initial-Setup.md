@@ -180,46 +180,46 @@ BASH
 ---
 
 ## Step 4: Update the Application instance to accept traces and to send traces to the SmartGateway
-Remaining in the Application instance, edit sudo vi /etc/signalfx/cluster with the cluster name used in the SmartGateway configuration from Step #1 e.g. YOUR_INITIALS-sg-cluster
+1. Remaining in the Application instance, edit `sudo vi /etc/signalfx/cluster` with the cluster name used in the SmartGateway configuration from **Step #1** e.g. `YOUR_INITIALS-sg-cluster`
 
-Edit /etc/signalfx/agent.yaml and add traceEndpointUrl parameter and value just before intervalSeconds parameter. Please use the IP address from Step #1.7.
+2. Edit `/etc/signalfx/agent.yaml` and add `traceEndpointUrl` parameter and value just before `intervalSeconds` parameter. Please use the IP address from **Step #1.7**.
+   ```yaml
+   traceEndpointUrl: http://SMART_GATEWAY_IP_ADDRESSS:8080/v1/trace 
+   ```
 
-traceEndpointUrl: http://SMART_GATEWAY_IP_ADDRESSS:8080/v1/trace 
-YML
+3. Under the monitors section of the `agent.yaml` add the following (best placed at the end of the list of monitors)
+   ```yaml
+   - type: trace-forwarder
+     listenAddress: 127.0.0.1:9080
+   ```
 
-Under the monitors section of the agent.yaml add the following (best placed at the end of the list of monitors)
+4. Check the trace-forwarder is responding
+   ```
+   curl -d'[]' -H'Content-Type:application/json' 127.0.0.1:9080/v1/trace
+   ```
 
-- type: trace-forwarder
-  listenAddress: 127.0.0.1:9080
-YML
-
-Check the trace-forwarder is responding
-
-curl -d'[]' -H'Content-Type:application/json' 127.0.0.1:9080/v1/trace
-BASH
-
-If result is "OK" we can continue, else validate the steps above.
+   If result is "OK" we can continue, else validate the steps above.
 
 ---
 
 ## Step 5: Confirm the SignalFx Agents have been installed correctly and are sending data back to our platform
-Navigate to the Infrastructure Tab within the SignalFx UI, and then select Hosts (Smart Agent / collectd) from the navigation pane on the left
+1. Navigate to the Infrastructure Tab within the SignalFx UI, and then select Hosts (Smart Agent / collectd) from the navigation pane on the left
 
-In the Filter at the top of the main page, enter host:<your initials>*  (notice the * at the end), to only display your VMs which should have a hostname starting with your initials.
+2. In the Filter at the top of the main page, enter host:<your initials>*  (notice the * at the end), to only display your VMs which should have a hostname starting with your initials.
 
-Select the System Metrics option
+3. Select the System Metrics option
 
-You should now have a heat map with two squares representing your two hosts, plus a selection of charts showing their metrics. This confirms the SignalFx Agent is installed correctly on each VM.
+4. You should now have a heat map with two squares representing your two hosts, plus a selection of charts showing their metrics. This confirms the SignalFx Agent is installed correctly on each VM.
 
 ---
 
 ## Step 6: Confirm the Smart Gateway has been installed correctly and is sending data back to our platform
-Navigate to the Dashboards tab within the SignalFx UI, and then enter smart into the search box to quickly find the Smart Gateway Dashboard Group.
+1. Navigate to the Dashboards tab within the SignalFx UI, and then enter smart into the search box to quickly find the Smart Gateway Dashboard Group.
 
-Select the Cluster(s) dashboard to open it.
+2. Select the Cluster(s) dashboard to open it.
 
-Select your cluster name from the Cluster Override dropdown in the tool bar.
+3. Select your cluster name from the Cluster Override dropdown in the tool bar.
 
-You should now see a display similar to below showing your Smart Gateway Heat Map, and its Activity, which should be minimal at this time.
+4. You should now see a display similar to below showing your Smart Gateway Heat Map, and its Activity, which should be minimal at this time.
 
 Once you finish, please proceed to Lab 2: Traced Python Application Example
