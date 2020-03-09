@@ -6,7 +6,7 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
 ---
 
 ## Step 1: Create an instance with Multipass and deploy the SmartGateway
-1. If you have executed Module 1 of this workshop, then skip the multipass installation and zip download as you already have this, and go straight to Step#1.4
+1. If you have executed Module 1 of this workshop, then skip the multipass installation and zip download as you already have this, and go straight to Step#1.5
 
 2. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via brew, e.g. `brew cask install multipass`
 
