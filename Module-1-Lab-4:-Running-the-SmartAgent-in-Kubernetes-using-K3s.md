@@ -130,11 +130,11 @@
 
 ---
 ## Step 4: Start your NGINX! 🏎️
-1. Change into the nginx directory
+1. Still within the k3s shell session, change into the nginx directory
    ```bash
    cd ~/workshop/k3s/nginx
    ```
-
+2. You should have the following two files which we will use to deploy an NGINX Cluster
    ```
    ubuntu@rwc-k3s:~/workshop/k3s/nginx$ ls -l
    total 8
@@ -142,17 +142,17 @@
    -rw-r--r-- 1 ubuntu ubuntu 2153 Jan 21 17:26 nginx.conf
    ```
 
-2. Create a the NGINX configmap
+3. Create an NGINX configmap using the nginx.conf file
    ```
    kubectl create configmap nginxconfig --from-file=nginx.conf
    ```
 
-3. Create the NGINX deployment
+4. Create the NGINX deployment
    ```
    kubectl create -f nginx-deployment.yaml
    ```
 
-4. Validate the deployment has been successful and that the NGINX pods are running
+5. Validate the deployment has been successful and that the NGINX pods are running, it should only take around 20 seconds for the pods to transition into a Running state
    ```
    kubectl get pods
    ```
@@ -160,13 +160,13 @@
    ```
    NAME                               READY   STATUS    RESTARTS   AGE
    signalfx-agent-n7nz2               1/1     Running   0          11m
-   nginx-deployment-f96cf6966-jhmjp   1/1     Running   0          4m28s
-   nginx-deployment-f96cf6966-459vf   1/1     Running   0          4m28s
-   nginx-deployment-f96cf6966-vrnfc   1/1     Running   0          4m28s
-   nginx-deployment-f96cf6966-7z4tm   1/1     Running   0          4m28s
+   nginx-deployment-f96cf6966-jhmjp   1/1     Running   0          21s
+   nginx-deployment-f96cf6966-459vf   1/1     Running   0          21s
+   nginx-deployment-f96cf6966-vrnfc   1/1     Running   0          21s
+   nginx-deployment-f96cf6966-7z4tm   1/1     Running   0          21s
    ```
 
-5. Next we need to expose port 80 (HTTP)
+6. Next we need to expose port 80 (HTTP)
    ```
    kubectl create service nodeport nginx --tcp=80:80
    ```
@@ -175,7 +175,7 @@
    service/nginx created
    ```
 
-6. Run `kubectl get svc` then make a note of the port number allocated to NGINX (the 3xxxx port)
+7. Run `kubectl get svc` then make a note of the port number allocated to NGINX (the 3xxxx port)
    ```
    kubectl get svc
    ```
@@ -186,7 +186,7 @@
    nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
    ```
 
-7. Using the 3xxxx port reported from **Step #6** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+8. Using the 3xxxx port reported from **Step #6** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
    ```
    ab -n1000 -c20 http://localhost:3xxxx//
    ```
@@ -207,6 +207,6 @@
    Server Port:            30995...
    ```
 
-8. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_
+9. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_ Tip: you can again apply the filter kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP to focus on only your containers.
 
 Once you are finished please proceed to [Lab 3: Monitoring as Code with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-3:-Monitoring-as-Code-with-Detectors)
