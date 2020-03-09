@@ -22,7 +22,7 @@
 ## Step 2: I’ve got the key, I’ve got the secret 🔑
 1. You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You will then need to create a secret using `kubectl` and store it within Kubernetes.  You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select _**Organisation Settings → Access Tokens**_.  Expand the Default token, then click on _**Show Token**_ to expose your token. Click the _**Copy**_ button which will copy it to your clipboard.
 
-  ![Access Token](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-access-token.png)
+![Access Token](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-access-token.png)
 
 2. Within the shell session for the k3s VM create the secret and remember to replace `<YOUR_ACCESS_TOKEN>` with the one in your clipboard!
    ```
@@ -43,11 +43,11 @@
 ---
 
 ## Step 3: Deploy an agent (not 007)! 🕷️- der
-1. Change into the signalfx-agent directory
+1. Still within the k3s shell session, change into the signalfx-agent directory
    ```bash
    cd ~/workshop/k3s/signalfx-agent
    ```
-
+   You should have the following 5 files which we will use to deploy Kubernetes.
    ```
    ubuntu@rwc-k3s:~/workshop/k3s/signalfx-agent$ ls -l
    total 20
@@ -62,7 +62,9 @@
 
    a. signalFxRealm parameter on line #13 to match the Realm for your SignalFx account, the default is us1.  You can confirm which Realm you using from the 'My Profile' page in the SignalFx UI.
 
-   b. kubernetes_cluster parameter on line #26 -  This will be the name of the Kubernetes Cluster displayed in the SignalFx UI - Note: Use `[YOUR-INITIALS]-SFX-WORKSHOP`, this is so the value of the `kubernetes_cluster` is unique
+![Realm](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-realm.png)
+
+   b. kubernetes_cluster parameter on line #29 -  This will be the name of the Kubernetes Cluster displayed in the SignalFx UI - Note: Use `[YOUR-INITIALS]-SFX-WORKSHOP`, this is so the value of the `kubernetes_cluster` is unique
    ```yaml
    --- 
    # Source: signalfx-agent/templates/configmap.yaml
@@ -107,7 +109,7 @@
    serviceaccount/signalfx-agent created
    ```
 
-4. You can monitor the progress of the deployment by running kubectl get pods which should typically report a new pod is up and running after about 30 seconds, however if K3s needs to download the base image it can take sometimes take a couple of minutes.  Ensure the status is reported as Running before continuing.
+4. You can monitor the progress of the deployment by running kubectl get pods which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
    ```
    kubectl get pods
    ```
@@ -122,7 +124,13 @@
    kubectl logs -f signalfx-agent-xxxx
    ```
 
-6. In the SignalFx UI, got to Dashboards → Kubernetes and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5m for these charts to update as they are 5m resolution charts). Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
+6. In the SignalFx UI, got to Dashboards → Kubernetes and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5m for these charts to update as they are 5m resolution charts). 
+
+![K8S Clusters Dashboard Link](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters.png)
+
+Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
+
+![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters-filter.png)
 
 ---
 ## Step 4: Start your NGINX! 🏎️
