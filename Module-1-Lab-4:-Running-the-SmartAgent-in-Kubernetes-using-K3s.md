@@ -22,7 +22,7 @@
 ## Step 2: I’ve got the key, I’ve got the secret 🔑
 1. You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You will then need to create a secret using `kubectl` and store it within Kubernetes.  You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select _**Organisation Settings → Access Tokens**_.  Expand the Default token, then click on _**Show Token**_ to expose your token. Click the _**Copy**_ button which will copy it to your clipboard.
 
-![Access Token](screenshots/m1-l4-access-token.png)
+![Access Token](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-access-token.png)
 
 2. Create the secret and remember to replace `<YOUR_ACCESS_TOKEN>` with the one in your clipboard!
    ```
