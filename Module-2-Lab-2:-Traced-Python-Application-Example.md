@@ -33,8 +33,7 @@
 
 3. Start the Python application by running the following command, replace `[YOUR_INITIALS]` to make your application unique.
    ```bash
-   SIGNALFX_SERVICE_NAME=[YOUR_INITIALS]-app-dev
--python-app sfx-py-trace ./demo.py & disown
+   SIGNALFX_SERVICE_NAME=[YOUR_INITIALS]-app-dev-python-app sfx-py-trace ./demo.py & disown
    ```
 
    **IMPORTANT:** After running this code, hit the enter key in your keyboard to get out of the process and continue with the following steps. Don't worry, your python app will continue running in the background.
