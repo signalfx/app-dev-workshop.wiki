@@ -220,4 +220,4 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
 
 4. You should now see a display similar to below showing your Smart Gateway Heat Map, and its Activity, which should be minimal at this time.
 
-Once you finish, please proceed to Lab 2: Traced Python Application Example
+Once you finish, please proceed to [Lab 2: Traced Python Application Example](https://github.com/signalfx/app-dev-workshop/wiki/Module-2-Lab-2:-Traced-Python-Application-Example)
