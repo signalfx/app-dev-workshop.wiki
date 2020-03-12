@@ -30,4 +30,4 @@ _**SignalFx Infrastructure Monitoring is able to monitor today’s elastic cloud
 
 * Unlock the value of data science by leveraging SignalFlow Analytics, a data-flow-oriented programming language syntactically similar to python, to express complex data computations with a large library of built-in functions
 
-[Let's get started!](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-1:-Getting-started-with-SignalFx)
+[Let's get started!](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-1:-Working-with-Dashboards,-Charts-and-Metrics)
