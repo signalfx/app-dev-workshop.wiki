@@ -1,5 +1,3 @@
-[Workshop Agenda](https://github.com/signalfx/app-dev-workshop/wiki/Workshop-Agenda)
-***
  
 Logon to the SignalFx organisation you have been invited to
 
