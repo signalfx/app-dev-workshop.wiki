@@ -1,1 +1,0 @@
-![](https://www.splunk.com/content/dam/splunk2/images/social/D2E-social.jpg)
