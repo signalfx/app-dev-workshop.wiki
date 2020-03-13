@@ -1,3 +1,6 @@
+Home
+***
+ 
 Logon to the SignalFx organisation you have been invited to
 
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
@@ -287,3 +290,4 @@ You will immediately be transported to the dashboard created under your selected
 Last but not least, we will change the dashboard's name, by clicking the ... icon on the top right and selecting Dashboard Info
 
 Congratulations! You have created your first chart and dashboard!
+***
