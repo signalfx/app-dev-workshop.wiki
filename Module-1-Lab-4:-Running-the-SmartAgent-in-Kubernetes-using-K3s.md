@@ -41,7 +41,7 @@
    helm install --set signalFxAccessToken=[ACCESS_TOKEN] --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=[YOUR_INITIALS]-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=us1  --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent
    ```
 
-4. You can monitor the progress of the deployment by running kubectl get pods which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
+4. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
    ```
    kubectl get pods
    ```
@@ -56,7 +56,7 @@
    kubectl logs -f signalfx-agent-xxxx
    ```
 
-6. In the SignalFx UI, got to Dashboards → Kubernetes and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5m for these charts to update as they are 5m resolution charts).
+6. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
 ![K8S Clusters Dashboard Link](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters.png)
 
 7. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
@@ -121,7 +121,7 @@
    nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
    ```
 
-8. Using the 3xxxx port reported from **Step #6** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+8. Using the `3xxxx` port reported from **Step #6** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
    ```
    ab -n1000 -c20 http://localhost:3xxxx//
    ```
@@ -137,11 +137,11 @@
    Completed 1000 requests
    Finished 1000 requests
  
-   Server Software:        nginx/1.8.1
+   Server Software:        nginx/1.17.5
    Server Hostname:        localhost
    Server Port:            30995...
    ```
 
-9. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_ Tip: you can again apply the filter kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP to focus on only your containers.
+9. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_ Tip: you can again apply the filter `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP` to focus on only your containers.
 
 Once you are finished please proceed to [Lab 5: Monitoring as Code with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-5:-Monitoring-as-Code-with-Detectors)
