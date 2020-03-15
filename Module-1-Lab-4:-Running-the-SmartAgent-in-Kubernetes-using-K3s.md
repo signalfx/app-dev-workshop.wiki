@@ -106,11 +106,12 @@
 ---
 
 ## Step 4: Start your NGINX!
-1. Still within the k3s shell session, change into the nginx directory
+1. Still within the k3s shell session, change into the `nginx` directory
    ```bash
    cd ~/workshop/k3s/nginx
    ```
-2. You should have the following two files which we will use to deploy an NGINX Cluster
+
+2. You should have the following two files which we will use to deploy an NGINX ReplicaSet
    ```
    ubuntu@rwc-k3s:~/workshop/k3s/nginx$ ls -l
    total 8
@@ -118,7 +119,7 @@
    -rw-r--r-- 1 ubuntu ubuntu 2153 Jan 21 17:26 nginx.conf
    ```
 
-3. Create an NGINX configmap using the nginx.conf file
+3. Create the NGINX configmap using the `nginx.conf` file
    ```
    kubectl create configmap nginxconfig --from-file=nginx.conf
    ```
@@ -162,7 +163,7 @@
    nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
    ```
 
-8. Using the `3xxxx` port reported from **Step #6** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+8. Using the `3xxxx` port reported from **Step #7** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
    ```
    ab -n1000 -c20 http://localhost:3xxxx//
    ```
