@@ -60,10 +60,12 @@
    signalfx-agent-66tvr   1/1     Running   0          7s
    ```
 
-5. Ensure there are no errors tailing the logs from the Smart Agent pod It should look simulair to the logs shown below. Replace the pod name, with the one discovered in Step #4 above (You may need to press Ctrl-C to exit the log viewer).
+5. Ensure there are no errors by tailing the logs from the Smart Agent Pod. Output should look similar to the log output shown below. Replace the pod name, with the one discovered in **Step #4** above (You will need to press Ctrl-C to exit).
    ```
    kubectl logs -f signalfx-agent-xxxx
-  
+   ```
+
+   ```
    time="2020-03-15T11:30:28Z" level=info msg="Starting up agent version 5.0.0"
    time="2020-03-15T11:30:28Z" level=info msg="Watching for config file changes"
    time="2020-03-15T11:30:28Z" level=info msg="New config loaded"
