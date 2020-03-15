@@ -1,9 +1,11 @@
 ## Summary of this lab:
-* Download and setup the workshop Kubernetes  (k3s) environment you will use.  
-* Run Splunk’s SFX Helm chart to connect your Kubernetes cluster to SignalFX and validate it
-* Deploy a NGINX environmenton your kubernetes cluster and run some test to create data
-* Confirm the auto discovery of your NGINX server  and see metrics  streaming into SignalFX
-***
+* Download the workshop and configure Kubernetes ([K3s](https://k3s.io/)) environment.  
+* Use the SignalFx Helm chart to install the Smart Agent in K3s.
+* Deploy a NGINX ReplicaSet into K3s and confirm the auto discovery of your NGINX deployment.
+* Run a benchmark test to create metrics and confirm them streaming into SignalFX!
+
+---
+
 ## Step 1: Let’s bake some K8s
 1. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via `brew` e.g. `brew cask install multipass`
 
