@@ -1,3 +1,9 @@
+## Summary of this lab:
+* Download and setup the workshop Kubernetes  (k3s) environment you will use.  
+* Run Splunk’s SFX Helm chart to connect your Kubernetes cluster to SignalFX and validate it
+* Deploy a NGINX environmenton your kubernetes cluster and run some test to create data
+* Confirm the auto discovery of your NGINX server  and see metrics  streaming into SignalFX
+***
 ## Step 1: Let’s bake some K8s
 1. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via `brew` e.g. `brew cask install multipass`
 
@@ -20,7 +26,7 @@
 ---
 
 ## Step 2: I’ve got the key, I’ve got the secret!
-1. You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select _**Organisation Settings → Access Tokens**_.  Expand the Default token, then click on _**Show Token**_ to expose your token. Click the _**Copy**_ button which will copy it to your clipboard.
+1. You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select _**Organisation Settings → Access Tokens**_.  Expand the Default token, then click on _**Show Token**_ to expose your token. Later in the lab you can come back here and click the _**Copy**_ button which will copy it to your clipboard  so you can paste it when you need to provide an access token in the lab.
 ![Access Token](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-access-token.png)
 
 ---
@@ -36,7 +42,8 @@
    helm repo update
    ```
 
-3. Install the Smart Agent chart with the following configuration values for the chart
+3. Install the Smart Agent chart with the following configuration values for the chart 
+   (You can now use the access Token you found in Step 2)
    ```
    helm install --set signalFxAccessToken=[ACCESS_TOKEN] --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=[YOUR_INITIALS]-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=us1  --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent
    ```
@@ -51,9 +58,39 @@
    signalfx-agent-66tvr   1/1     Running   0          7s
    ```
 
-5. Ensure there are no errors tailing the logs from the Smart Agent pod. Replace the pod name, with the one discovered in Step #4 above.
+5. Ensure there are no errors tailing the logs from the Smart Agent pod It should look simulair to the logs shown below. Replace the pod name, with the one discovered in Step #4 above (You may need to press Ctrl-C to exit the log viewer).
    ```
    kubectl logs -f signalfx-agent-xxxx
+  
+   time="2020-03-15T11:30:28Z" level=info msg="Starting up agent version 5.0.0"
+   time="2020-03-15T11:30:28Z" level=info msg="Watching for config file changes"
+   time="2020-03-15T11:30:28Z" level=info msg="New config loaded"
+   time="2020-03-15T11:30:28Z" level=info msg="Using log level info"
+   time="2020-03-15T11:30:28Z" level=info msg="Fetching host id dimensions"
+   time="2020-03-15T11:30:28Z" level=info msg="Trying to get fully qualified hostname"
+   time="2020-03-15T11:30:28Z" level=info msg="Using hostname PH-k3s"
+   time="2020-03-15T11:30:29Z" level=info msg="Using host id dimensions map[host:PH-k3s    kubernetes_node_uid:05ba9d7b-89d4-4c70-a3e9-4dc72923423a]"
+   time="2020-03-15T11:30:29Z" level=info msg="Sending datapoints to https://ingest.us1.signalfx.com/v2/datapoint"
+   time="2020-03-15T11:30:29Z" level=info msg="Sending events to https://ingest.us1.signalfx.com/v2/event"
+   time="2020-03-15T11:30:29Z" level=info msg="Sending trace spans to https://ingest.us1.signalfx.com/v1/trace"
+   time="2020-03-15T11:30:29Z" level=info msg="Setting cluster:SFX-WORKSHOP property on host:PH-k3s dimension"
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=1 monitorType=cpu
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=2 monitorType=filesystems
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=3 monitorType=disk-io
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=4 monitorType=net-io
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=5 monitorType=load
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=6 monitorType=memory
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=7 monitorType=host-metadata
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=8 monitorType=processlist
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=9 monitorType=vmem
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=10 monitorType=kubelet-stats
+   time="2020-03-15T11:30:29Z" level=info msg="Creating new monitor" discoveryRule= monitorID=11 monitorType=kubernetes-cluster
+   time="2020-03-15T11:30:29Z" level=info msg="Done configuring agent"
+   time="2020-03-15T11:30:29Z" level=info msg="Serving internal metrics at localhost:8095"
+   I0315 11:30:29.922577       1 leaderelection.go:242] attempting to acquire leader lease  default/signalfx-agent-leader...
+   I0315 11:30:29.950448       1 leaderelection.go:252] successfully acquired lease default/signalfx-agent-leader
+   time="2020-03-15T11:30:29Z" level=info msg="K8s leader is now node ph-k3s"
+   time="2020-03-15T11:30:29Z" level=info msg="Starting K8s API resource sync"
    ```
 
 6. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
