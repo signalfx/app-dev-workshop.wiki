@@ -1,4 +1,4 @@
-Summary of this lab
+## Summary of this lab
 * Enable Terraform & SignalFX's Terraform example on your machine.
 * Run Terraform to create SignalFX items from code using our Terraform provider.
 * See how Terraform also can remove items it has created.
