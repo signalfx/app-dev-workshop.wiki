@@ -4,17 +4,19 @@ VictorOps [Knowledge Base](https://help.victorops.com/) Articles to help with ba
 
 _The ‘Timeline’ page is where all of the active firefighting and incident response will take place when using the product. Right away, download the mobile app (IOS App / Android App)._
 
-1. First, set up your user profile, contact methods and paging policy by clicking on your username in the top right and then ‘Your Profile’. On this page you can manage user information, contact methods and individual paging policies (notification preferences). Under your ‘Primary Paging Policy’, set up a policy which includes a push notification in the first step -- this is very important for being able to demo notifications on the mobile app. See the above knowledge base article for more information.
+1. First, set up your user profile, contact methods and paging policy by clicking on your username in the top right and then ‘Your Profile’.
+2. On this page you can manage user information, contact methods and individual paging policies (notification preferences).
+3. Under your ‘Primary Paging Policy’, set up a policy which includes a push notification in the first step. See the above knowledge base article for more information.
 
 ---
 
 ## Step 2: Team Scheduling & Escalations
 
-Teams in VictorOps segregate functional groups with different administration of schedules and escalations. Administration rights can be restricted to individual users by designating a team admin, though read access is permitted globally for all users.
+_Teams in VictorOps segregate functional groups with different administration of schedules and escalations. Administration rights can be restricted to individual users by designating a team admin, though read access is permitted globally for all users._
 
-From the ‘Teams’ page, create a new team and by clicking ‘Add User’ from the team’s page, invite a few users to the new team.
+1. From the ‘Teams’ page, create a new team and by clicking ‘Add User’ from the team’s page, invite a few users to the new team.
 
-Next, click on the Rotations tab and create a new rotation. A rotation is a container of one or more shifts. A shift is a repeating pattern of on-duty times which leverage user lineups to the order of on-duty responsibilities.
+2. Next, click on the Rotations tab and create a new rotation. A rotation is a container of one or more shifts. A shift is a repeating pattern of on-duty times which leverage user lineups to the order of on-duty responsibilities.
 
 There are limitless possibilities to the schedules that can be created. To walk through a common example schedule try building one from this guide. You will need a rotation in order proceed to the next section
 Rotations are only a component of on-call. The next tab on the team page, Escalation Policies, determines the order of escalation from the first level up. Following the linked guide, create an escalation policy with a few steps, referencing the rotation you just created in the first step.
