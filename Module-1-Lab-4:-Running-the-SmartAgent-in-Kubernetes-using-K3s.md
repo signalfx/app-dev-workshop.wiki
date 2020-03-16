@@ -3,9 +3,7 @@
 * Use the SignalFx Helm chart to install the Smart Agent in K3s.
 * Deploy a NGINX ReplicaSet into K3s and confirm the auto discovery of your NGINX deployment.
 * Run a benchmark test to create metrics and confirm them streaming into SignalFX!
-
 ---
-
 ## Step 1: Let’s bake some K8s
 1. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via `brew` e.g. `brew cask install multipass`
 
