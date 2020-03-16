@@ -2,11 +2,9 @@ VictorOps [Knowledge Base](https://help.victorops.com/) Articles to help with ba
 
 ## Step 1: User Setup
 
-Getting Started
+_The ‘Timeline’ page is where all of the active firefighting and incident response will take place when using the product. Right away, download the mobile app (IOS App / Android App)._
 
-The ‘Timeline’ page is where all of the active firefighting and incident response will take place when using the product. Right away, download the mobile app (IOS App / Android App).
-
-First, set up your user profile, contact methods and paging policy by clicking on your username in the top right and then ‘Your Profile’. On this page you can manage user information, contact methods and individual paging policies (notification preferences). Under your ‘Primary Paging Policy’, set up a policy which includes a push notification in the first step -- this is very important for being able to demo notifications on the mobile app. See the above knowledge base article for more information.
+1. First, set up your user profile, contact methods and paging policy by clicking on your username in the top right and then ‘Your Profile’. On this page you can manage user information, contact methods and individual paging policies (notification preferences). Under your ‘Primary Paging Policy’, set up a policy which includes a push notification in the first step -- this is very important for being able to demo notifications on the mobile app. See the above knowledge base article for more information.
 
 ---
 
