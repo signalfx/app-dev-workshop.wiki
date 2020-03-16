@@ -1,6 +1,6 @@
-VictorOps Knowledge Base Articles to help with basic configuration
+VictorOps [Knowledge Base](https://help.victorops.com/) Articles to help with basic configuration
 
-User Setup
+## Step 1: User Setup
 
 Getting Started
 
@@ -8,7 +8,9 @@ The ‘Timeline’ page is where all of the active firefighting and incident res
 
 First, set up your user profile, contact methods and paging policy by clicking on your username in the top right and then ‘Your Profile’. On this page you can manage user information, contact methods and individual paging policies (notification preferences). Under your ‘Primary Paging Policy’, set up a policy which includes a push notification in the first step -- this is very important for being able to demo notifications on the mobile app. See the above knowledge base article for more information.
 
-Team Scheduling & Escalations
+---
+
+## Step 2: Team Scheduling & Escalations
 
 Teams in VictorOps segregate functional groups with different administration of schedules and escalations. Administration rights can be restricted to individual users by designating a team admin, though read access is permitted globally for all users.
 
@@ -26,7 +28,9 @@ Scheduling
 Rotations
 Escalation Policies
 
-Key Integrations
+---
+
+## Step 3: Key Integrations
 
 VictorOps depends on integrations to ingest alerts, remember that it is not a monitoring tool. In order for VictorOps to be of use, it needs to be connected to a monitoring tool. The Integrations page lists all pre-built integrations, and within each integration is a linked guide to configuring the integration.
 
@@ -43,8 +47,9 @@ Certain integrations are of particular importance for incident response. Mainly,
 Slack Integration
 SNOW Integration
 
+---
 
-Rules Engine
+## Step 4: Rules Engine
 The Alert Rules Engine is a powerful tool that allows you to deliver helpful information and useful resources to your users at the same moment they are notified of the problem, as well as customize the behavior of your incidents.  It is, essentially, a rules engine that allows you to set certain conditions, and trigger custom actions when those conditions are met.
 Getting paged for a non-critical issue?  You can use the Alert Rules Engine to make sure that nobody gets paged for alerts that are not actionable.
 Want to attach remediation documentation directly to notifications so your users can immediately start solving the problem without having to dig around?  The Alert Rules Engine allows you to attach image links and other URLs directly to your notifications.
@@ -55,14 +60,17 @@ Transformation
 Variable Expansion
 Managing Rules
 
+---
 
-Webhooks
+## Step 5: Webhooks
 
 Outgoing webhooks provide a means to interact with 3rd party API’s upon specified triggering events in VictorOps. For example, sending a web-request to a chat tool like Microsoft Teams when a new incident is triggered in VictorOps.
 
 Based off of the list of events you can customize the request body and use variable expansion (the same syntax as with the rules engine) to dynamically reference fields within the context of the triggering event.
 
-Splunk-VictorOps Dashboard
+---
+
+## Step 6: Splunk-VictorOps Dashboard
 
 Using Splunk, live and historic reports and dashboards can be produced by ingesting VictorOps data into Splunk. These dashboards can be a great overview on the current state of systems and how people are responding to them. Several pre-built dashboards can be shared with customers (soon to be directly packaged with the VictorOps for Splunk app) but can all be easily customized to expose key metrics for each organization. See below for an example
 
