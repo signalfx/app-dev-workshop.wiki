@@ -1,7 +1,7 @@
 Summary of this lab
-* Enable Terraform & SignalFX Terraform example on your machine.
-* Run Terraform to create SignalFX items from code using our Terraform provider .
-* See how Terraform also can remove Items it has created.
+* Enable Terraform & SignalFX's Terraform example on your machine.
+* Run Terraform to create SignalFX items from code using our Terraform provider.
+* See how Terraform also can remove items it has created.
 * (Optional) Use a Terraform template to create a new detector using SignalFX Signal Flow and deploy it
 ***
 ## Step 1: Initial setup
