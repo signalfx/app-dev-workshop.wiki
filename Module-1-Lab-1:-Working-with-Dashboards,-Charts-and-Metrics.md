@@ -102,45 +102,28 @@ For info on the Percentile function and the other functions see:[Analytics refer
 Let's now compare with older metrics.
 
 Click on ... and then on Clone in the dropdown to clone that Signal
-
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Clonewars.png)
 
 You will see a new row identical to A, called B, both visible  and plotted
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-twins.png)
  
-
- 
-
 For the B Signal, In F(x) add the analytic function Timeshift and enter 7d (7 days = 1 week), and click outside to confirm
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-time-travel.png)
 
 Click on the cogwheel  on the far right, and choose a color, say pink, from Plot Color, to change color for the plot of B
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-pink.png)
  
-
- 
-
 Click on Close
 
+***
  
-
- 
-
 Click on the field next to Time and choose Past Day from the dropdown
 
- 
-
- 
 
 We now see datapoint for A for the last day (rolling) as a blue plot, and 7 days ago in pink 
-
- 
-
  
 
 Click on Area chart icon
