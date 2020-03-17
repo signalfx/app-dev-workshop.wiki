@@ -55,7 +55,7 @@
    signalfx-agent-66tvr   1/1     Running   0          7s
    ```
 
-5. Ensure there are no errors by tailing the logs from the Smart Agent Pod. Output should look similar to the log output shown below. Replace the pod name, with the one discovered in **Step #4** above (You will need to press Ctrl-C to exit). Or use the installed `k9s` ncurses based interface for bonus points!
+5. Ensure there are no errors by tailing the logs from the Smart Agent Pod. Output should look similar to the log output shown below. Replace the pod name, with the one discovered in **Step #4** above (You will need to press Ctrl-C to exit). Or use the installed `k9s` terminal UI for bonus points!
    ```
    kubectl logs -f signalfx-agent-xxxx
    ```
@@ -122,7 +122,7 @@
    kubectl create -f nginx-deployment.yaml
    ```
 
-5. Validate the deployment has been successful and that the NGINX pods are running, it should only take around 20 seconds for the pods to transition into a Running state
+5. Validate the deployment has been successful and that the NGINX pods are running, it should only take around 20 seconds for the pods to transition into a Running state. More bonus points for using the `k9s` terminal UI!
    ```
    kubectl get pods
    ```
