@@ -1,6 +1,6 @@
 ## Summary of this lab:
-* Introduction to the SignalFX environment  
-* ...
+* Introduction to the SignalFX Dashboards and charts
+* How to create Charts and Dashboards
 ---
 ## Step 1: Introduction to the SignalFX environment  
 Logon to the SignalFx organization you have been invited to
@@ -8,13 +8,13 @@ Logon to the SignalFx organization you have been invited to
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
 You will see a number of prebuilt dashboards
 
- 
+ ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Charts-Overview.png)
 
 If you are getting metrics already through cloud API integration or the Smart Agent you will see relevant dashboards for the services you are getting metrics for in SignalFx.
-
+***
 Among the dashboards there you will see a Dashboard group called Sample Data. This group exists by default in all SignalFx accounts. Let's take a closer look at it.
 
-
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Sample-data.png)
 
 In the All Dashboards window expand the Sample Data dashboard group by clicking on it, and then click on Intro to SignalFx dashboard
 
@@ -69,7 +69,8 @@ In the PLOT EDITOR tab under Signal you see the metric Signal (time series) demo
  
 
  
-
+---
+## Step 2: How to create Charts and Dashboards
 Let's now create a new chart and save it in a new dashboard!
 
 Click on the plus  icon and from the drop down, click on Chart
