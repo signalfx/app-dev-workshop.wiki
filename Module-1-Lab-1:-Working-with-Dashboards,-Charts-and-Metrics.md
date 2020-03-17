@@ -28,47 +28,31 @@ Let's take a look at the Sample charts
 
 Click on the Sample charts dashboard name
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-chart-dots.png)
 
 In the SAMPLE CHARTS dashboard you see a selection of charts that shows the different styles, colours and formats you can apply to the different visualisations available.
 
- 
-
- 
-
- 
+***
 
 Let's work on a specific chart.
 
-Click on the three dots (...) on the Latency histogram chart and then on Open
+Click on the three dots (...) on the Latency histogram chart (circled in the screenshot above) and then on Open
 
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-latency-chart.png)
 
- 
+***
 
 Click on the different chart type icons to explore each of the visualisations
-
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-buttons.png)
  
-
- 
-
 See how the chart changes. You can use different ways to visualise your metrics - you choose which chart type fits best for the visualisation you want to have.
-For more info on the different chart types see https://docs.signalfx.com/en/latest/charts/chart-planning-creating.html#choosing-a-chart-type
+For more info on the different chart types see: [Choosing a chart type](https://docs.signalfx.com/en/latest/charts/chart-planning-creating.html#choosing-a-chart-type)
 
-Click on Line chart type
-
- 
-
- 
-
-You will see the line plot.
+Click on Line chart type and you will see the line plot.
 In the PLOT EDITOR tab under Signal you see the metric Signal (time series) demo.trans.latency we are currently plotting.
 
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-line-plot.png)
 
- 
 ---
 ## Step 2: How to create Charts and Dashboards
 Let's now create a new chart and save it in a new dashboard!
