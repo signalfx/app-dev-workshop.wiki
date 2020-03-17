@@ -1,3 +1,8 @@
+## Summary of this lab:
+* Create a Detector for one of you charts
+* ...
+---
+## Step 1: Create a Detector fron one of your charts
 Logon to your account in SignalFx, and click on DASHBOARDS in the menu.
 
 In DASHBOARDS click on your dashboard group (the one with your email address) and then on My Dashboard (or any other name you gave your chart in the previous step) 
