@@ -11,8 +11,11 @@ You will see a number of prebuilt dashboards
  ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Charts-Overview.png)
 
 If you are getting metrics already through cloud API integration or the Smart Agent you will see relevant dashboards for the services you are getting metrics for in SignalFx.
-***
+
 Among the dashboards there you will see a Dashboard group called Sample Data. This group exists by default in all SignalFx accounts. Let's take a closer look at it.
+
+***
+
 In the All Dashboards window expand the Sample Data dashboard group by clicking on it, and then click on Intro to SignalFx dashboard
  
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Sample-data.png)
