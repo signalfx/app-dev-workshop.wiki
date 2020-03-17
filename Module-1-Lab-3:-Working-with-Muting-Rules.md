@@ -1,4 +1,8 @@
-There are times when you, for a period of time, don't want to be disturbed by notifications for some non critical alerts. For that you can use muting rules in SignalFx. Let's create one!
+## Summary of this lab:
+* Learn how to configure how to mute Alerts
+---
+## Step 1: learn how to configure muting your alerts
+There are times when you, for a period of time, don't want to be disturbed by notifications for some non ## critical alerts. For that you can use muting rules in SignalFx. Let's create one!
 
 1. Hover over ALERTS in the menu and then on Detectors
 
