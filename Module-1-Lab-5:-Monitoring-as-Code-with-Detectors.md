@@ -1,8 +1,8 @@
 ## Summary of this lab
-* Enable Terraform & SignalFx's Terraform example on your machine.
-* Run Terraform to create SignalFx items from code using our Terraform provider.
-* See how Terraform also can remove items it has created.
-* (Optional)  Upgrade the SignalFx Provider
+* Install Terraform and initialise the SignalFx Provider.
+* Run Terraform to create SignalFx detectors and dashboards from code using our Terraform provider.
+* See how Terraform can also delete detectors and dashboards.
+* (Optional) Upgrade the SignalFx Provider.
 ***
 ## Step 1: Initial setup
 1. Download and install Terraform for your platform - https://www.terraform.io/downloads.html (min. requirement v. 0.12.18)
