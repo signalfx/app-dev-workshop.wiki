@@ -8,7 +8,7 @@ Logon to the SignalFx organization you have been invited to
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
 You will see a number of prebuilt dashboards
 
- ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Charts-Overview.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Charts-Overview.png)
 
 If you are getting metrics already through cloud API integration or the Smart Agent you will see relevant dashboards for the services you are getting metrics for in SignalFx.
 
@@ -121,18 +121,17 @@ Click on Close
 ***
  
 Click on the field next to Time and choose Past Day from the dropdown
-
-
 We now see datapoint for A for the last day (rolling) as a blue plot, and 7 days ago in pink 
- 
+
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-past-day-lines.png)
 
 Click on Area chart icon
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Past-day-area.png)
 
 We now have a better view of our two plots
+
+***
 
 Let's now plot the difference of all metric values for a day with 7 days between
 
