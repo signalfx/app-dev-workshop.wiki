@@ -59,16 +59,14 @@ Let's now create a new chart and save it in a new dashboard!
 
 Click on the plus  icon and from the drop down, click on Chart
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M-l1-New-chart.png)
  
+You will now see a chart template like the following. 
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Empty-chart.png)
+
+***
  
-
-You will see a chart template like the following. 
-
- 
-
- 
-
 Let's enter a metric to plot. We are going to use the same metric we saw in step 7, namely demo.trans.latency
 
 In the PLOT EDITOR tab under Signal enter demo.trans.latency
