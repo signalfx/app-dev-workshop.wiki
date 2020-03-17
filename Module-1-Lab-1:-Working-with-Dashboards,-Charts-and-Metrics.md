@@ -72,41 +72,32 @@ Let's enter a metric to plot. We are going to use the same metric we saw in step
 In the PLOT EDITOR tab under Signal enter demo.trans.latency
 You will instantly see a number of Line plots, like below. The number "18 ts" indicates that we are plotting 18 metric time series in the chart.
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M-L1-demo-trans-latency.png)
 
 Click on the DATA TABLE tab
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M-1-l1-demo-trans-data-table.png) 
 
 You see now 18 rows, each representing a metics time series with a number of columns. If you swipe over the plot horizontally you will see the metrics in these columns at different times.
 In the demo_datacenter column you see that there are two data centers, Paris and Tokyo, for which we are getting metrics.
 
+***
+
 Let's now select the Paris datacenter to do some analytics - for that we will use a filter.
 
 Let's go back to the PLOT EDITOR tab
-
- 
-
- 
-
 Click on Add filter, wait until it automatically populates, choose demo_datacenter, and then Paris
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-wealwayshaveparis.png)
 
 In the F(x) column, add the analytic function Percentile:Aggregation, and leave the value to 95 (click outside to confirm)
 
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Paris-p90.png)
 
- 
 
-For info on the Percentile function and the other functions see:
-https://docs.signalfx.com/en/latest/reference/analytics-docs/analytics-reference.html 
+For info on the Percentile function and the other functions see:[Analytics reference](https://docs.signalfx.com/en/latest/reference/analytics-docs/analytics-reference.html )
+
+***
 
 Let's now compare with older metrics.
 
