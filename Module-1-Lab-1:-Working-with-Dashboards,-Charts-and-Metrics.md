@@ -1,5 +1,9 @@
- 
-Logon to the SignalFx organisation you have been invited to
+## Summary of this lab:
+* Introduction to the SignalFX environment  
+* ...
+---
+## Step 1: Introduction to the SignalFX environment  
+Logon to the SignalFx organization you have been invited to
 
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
 You will see a number of prebuilt dashboards
