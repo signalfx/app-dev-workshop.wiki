@@ -27,6 +27,10 @@
 ## Step 2: I’ve got the key, I’ve got the secret!
 1. You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select _**Organisation Settings → Access Tokens**_.  Expand the Default token, then click on _**Show Token**_ to expose your token. Later in the lab you can come back here and click the _**Copy**_ button which will copy it to your clipboard  so you can paste it when you need to provide an access token in the lab.
 ![Access Token](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-access-token.png)
+
+2. You will also need to obtain the name of the Realm for your SignalFx account.  Click on the profile icon again, but this time select 'My Profile'.  The Ream can be found in the middle of the page within the Organizations section.  In this example it is us1.
+![Realm](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-realm.png)
+
 ***
 ## Step 3: Take the Helm!
 1. Install the agent using the SignalFx Helm chart. Firstly, add the SignalFx Helm chart repository to Helm.
@@ -38,14 +42,20 @@
    ```
    helm repo update
    ```
+3. Create the following variables to use in the proceeding helm install command:
+   ```
+   ACCESS_TOKEN=<token from Step 2>
+   REALM=<realm from Step 2>
+   INITIALS=<your initials e.g. GH>
+   ```
 
-3. Install the Smart Agent chart with the following configuration values for the chart 
+4. Install the Smart Agent chart with the following configuration values for the chart 
    (You can now use the access Token you found in Step 2)
    ```
-   helm install --set signalFxAccessToken=[ACCESS_TOKEN] --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=[YOUR_INITIALS]-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=us1  --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent
+   helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=$INITIALS-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=$REALM  --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent
    ```
 
-4. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
+5. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
    ```
    kubectl get pods
    ```
@@ -55,7 +65,7 @@
    signalfx-agent-66tvr   1/1     Running   0          7s
    ```
 
-5. Ensure there are no errors by tailing the logs from the Smart Agent Pod. Output should look similar to the log output shown below. Replace the pod name, with the one discovered in **Step #4** above (You will need to press Ctrl-C to exit). Or use the installed `k9s` terminal UI for bonus points!
+6. Ensure there are no errors by tailing the logs from the Smart Agent Pod. Output should look similar to the log output shown below. Replace the pod name, with the one discovered in **Step #4** above (You will need to press Ctrl-C to exit). Or use the installed `k9s` terminal UI for bonus points!
    ```
    kubectl logs -f signalfx-agent-xxxx
    ```
@@ -92,10 +102,10 @@
    time="2020-03-15T11:30:29Z" level=info msg="Starting K8s API resource sync"
    ```
 
-6. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
+7. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
 ![K8S Clusters Dashboard Link](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters.png)
 
-7. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
+8. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
 ![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters-filter.png)
 ***
 ## Step 4: Start your NGINX!
