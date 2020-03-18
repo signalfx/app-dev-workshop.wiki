@@ -14,7 +14,7 @@
    cd signalfx-jumpstart-master
    ```
 
-3. Initialise Terraform
+3. Initialise Terraform. **Note:** You will need to run this command each time a new version of the Terraform Provider is released. You can track the releases on [GitHub](https://github.com/terraform-providers/terraform-provider-signalfx/releases).
    ```bash
    terraform init -upgrade
    ```
@@ -58,10 +58,4 @@
 2. Destroy all Detectors and Dashboards that were previously applied. NOTE: The `var=”sfx_prefix=[YOUR-INITIALS]”` is not required!
    ```bash
    terraform destroy -var="access_token=abc123" -var="realm=us1"
-   ```
----
-## Step 4: (Optional as already done in Step #1) Upgrade the SignalFx Provider
-1. To upgrade to the latest version of the SignalFx Terraform Provider
-   ```bash
-   terraform init -upgrade
    ```
