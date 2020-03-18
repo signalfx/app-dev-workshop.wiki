@@ -3,7 +3,9 @@
 * Use the SignalFx Helm chart to install the Smart Agent in K3s.
 * Deploy a NGINX ReplicaSet into K3s and confirm the auto discovery of your NGINX deployment.
 * Run a benchmark test to create metrics and confirm them streaming into SignalFX!
+
 ---
+
 ## Step 1: Let’s bake some K8s
 1. Install Multipass for your OS - https://multipass.run/. On a Mac you can also install via `brew` e.g. `brew cask install multipass`
 
@@ -23,7 +25,9 @@
    ```bash
    multipass shell [YOUR-INITIALS]-k3s
    ```
-***
+
+---
+
 ## Step 2: I’ve got the key, I’ve got the secret!
 1. You will need to obtain your Access Token from the SignalFx UI once Kubernetes is running. You can find your Access Token by clicking on your profile icon on the top right of the SignalFx UI. Then select _**Organisation Settings → Access Tokens**_.  Expand the Default token, then click on _**Show Token**_ to expose your token. Later in the lab you can come back here and click the _**Copy**_ button which will copy it to your clipboard  so you can paste it when you need to provide an access token in the lab.
 ![Access Token](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-access-token.png)
@@ -31,7 +35,8 @@
 2. You will also need to obtain the name of the Realm for your SignalFx account.  Click on the profile icon again, but this time select 'My Profile'.  The Ream can be found in the middle of the page within the Organizations section.  In this example it is us1.
 ![Realm](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-realm.png)
 
-***
+---
+
 ## Step 3: Take the Helm!
 1. Install the agent using the SignalFx Helm chart. Firstly, add the SignalFx Helm chart repository to Helm.
    ```
@@ -102,12 +107,40 @@
    time="2020-03-15T11:30:29Z" level=info msg="Starting K8s API resource sync"
    ```
 
-7. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
+7. Next we need to configure the `kubernetes-events` monitor for the SmartAgent. We need to edit the SmartAgent configmap.
+   ```
+   kubectl edit configmaps signalfx-agent-v5
+   ```
+
+8. Find the `monitors` section and add in the following
+   ```
+    - type: kubernetes-events
+      whitelistedEvents:
+        - reason: Killing
+          involvedObjectKind: Pod
+        - reason: Created
+          involvedObjectKind: Pod
+        - reason: ScalingReplicaSet
+          involvedObjectKind: Deployment
+        - reason: SuccessfulCreate
+          involvedObjectKind: ReplicaSet
+        - reason: Scheduled
+          involvedObjectKind: Pod
+        - reason: Started
+          involvedObjectKind: Pod
+        - reason: Pulled
+          involvedObjectKind: Pod
+   ```
+   Use `:wq!` to save the configmap. The SmartAgent will dynamically pick up this change. You can monitor this by repeating **Step #6**.
+
+9. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
 ![K8S Clusters Dashboard Link](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters.png)
 
-8. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
+10. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
 ![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters-filter.png)
-***
+
+---
+
 ## Step 4: Start your NGINX!
 1. Still within the k3s shell session, change into the `nginx` directory
    ```bash
@@ -189,5 +222,7 @@
 
 9. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_ Tip: you can again apply the filter `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP` to focus on only your containers.
    ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1_l4-nginx-dashboard.png)
-***
+
+---
+
 Once you are finished please proceed to [Lab 5: Monitoring as Code with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-5:-Monitoring-as-Code-with-Detectors)
