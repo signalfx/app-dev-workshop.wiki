@@ -190,10 +190,13 @@
    ```
 
 7. Run `kubectl get svc` then make a note of the IP address allocated to NGINX.
+   
+   **Input:**
    ```
    kubectl get svc
    ```
 
+   **Output:**
    ```
    NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
    kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP        9m3s
@@ -201,10 +204,13 @@
    ```
 
 8. Using the IP address reported from **Step #7** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+   
+   **Input:**
    ```
    ab -n1000 -c20 http://10.110.36.62/
    ```
 
+   **Output:** 
    ```
    This is ApacheBench, Version 2.3 <$Revision: 1826891 $>
    Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
