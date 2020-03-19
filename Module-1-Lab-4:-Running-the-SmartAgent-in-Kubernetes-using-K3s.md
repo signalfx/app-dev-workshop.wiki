@@ -72,7 +72,7 @@
 
 6. Ensure there are no errors by tailing the logs from the Smart Agent Pod. Output should look similar to the log output shown below. Replace the pod name, with the one discovered in **Step #4** above (You will need to press Ctrl-C to exit). Or use the installed `k9s` terminal UI for bonus points!
    ```
-   kubectl logs -f signalfx-agent-xxxx
+   kubectl logs -l app=signalfx-agent -f
    ```
 
    ```
