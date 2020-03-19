@@ -188,7 +188,7 @@
    service/nginx created
    ```
 
-7. Run `kubectl get svc` then make a note of the port number allocated to NGINX (the 3xxxx port)
+7. Run `kubectl get svc` then make a note of the IP address allocated to NGINX.
    ```
    kubectl get svc
    ```
@@ -199,9 +199,9 @@
    nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
    ```
 
-8. Using the `3xxxx` port reported from **Step #7** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+8. Using the IP address reported from **Step #7** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
    ```
-   ab -n1000 -c20 http://localhost:3xxxx//
+   ab -n1000 -c20 http://10.110.36.62/
    ```
 
    ```
