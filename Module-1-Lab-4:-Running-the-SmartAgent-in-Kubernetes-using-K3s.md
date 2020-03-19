@@ -1,4 +1,4 @@
-## Summary of this lab:
+__## Summary of this lab:
 * Download the workshop and configure Kubernetes ([K3s](https://k3s.io/)) environment.  
 * Use the SignalFx Helm chart to install the Smart Agent in K3s.
 * Deploy a NGINX ReplicaSet into K3s and confirm the auto discovery of your NGINX deployment.
@@ -61,7 +61,7 @@
 
 5. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
 
-   **Input:**
+   _Input:_
    ```
    kubectl get pods
    ```
