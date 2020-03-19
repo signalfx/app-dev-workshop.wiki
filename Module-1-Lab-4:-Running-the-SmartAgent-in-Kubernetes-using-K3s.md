@@ -167,10 +167,13 @@
    ```
 
 5. Validate the deployment has been successful and that the NGINX pods are running, it should only take around 20 seconds for the pods to transition into a Running state. More bonus points for using the `k9s` terminal UI!
+
+   **Input:**
    ```
    kubectl get pods
    ```
 
+   **Output:**
    ```
    NAME                               READY   STATUS    RESTARTS   AGE
    signalfx-agent-n7nz2               1/1     Running   0          11m
@@ -181,6 +184,7 @@
    ```
 
 6. Next we need to expose port 80 (HTTP)
+
    **Input:**
    ```
    kubectl create service nodeport nginx --tcp=80:80
