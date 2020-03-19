@@ -60,6 +60,7 @@
    ```
 
 5. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
+
    **Input**
    ```
    kubectl get pods
