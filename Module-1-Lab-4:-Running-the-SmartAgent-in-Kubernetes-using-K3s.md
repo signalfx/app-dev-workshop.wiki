@@ -181,10 +181,12 @@
    ```
 
 6. Next we need to expose port 80 (HTTP)
+   **Input:**
    ```
    kubectl create service nodeport nginx --tcp=80:80
    ```
 
+   **Output:**
    ```
    service/nginx created
    ```
