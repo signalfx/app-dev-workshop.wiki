@@ -49,9 +49,9 @@
    ```
 3. Create the following variables to use in the proceeding helm install command:
    ```
-   ACCESS_TOKEN=<token from Step 2>
-   REALM=<realm from Step 2>
-   INITIALS=<your initials e.g. GH>
+   export ACCESS_TOKEN=<token from Step 2>
+   export REALM=<realm from Step 2>
+   export INITIALS=<your initials e.g. GH>
    ```
 
 4. Install the Smart Agent chart with the following configuration values for the chart.
@@ -61,21 +61,25 @@
 
 5. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
 
-   **Input**
+   **Input:**
    ```
    kubectl get pods
    ```
-   **Output**
+
+   **Output:**
    ```
    NAME                   READY   STATUS    RESTARTS   AGE
    signalfx-agent-66tvr   1/1     Running   0          7s
    ```
 
 6. Ensure there are no errors by tailing the logs from the Smart Agent Pod. Output should look similar to the log output shown below. Use the label set by the `helm` install to tail logs (You will need to press Ctrl-C to exit). Or use the installed `k9s` terminal UI for bonus points!
+
+   **Input:**
    ```
    kubectl logs -l app=signalfx-agent -f
    ```
 
+   **Output:**
    ```
    time="2020-03-15T11:30:28Z" level=info msg="Starting up agent version 5.0.0"
    time="2020-03-15T11:30:28Z" level=info msg="Watching for config file changes"
@@ -113,7 +117,7 @@
    kubectl edit configmaps signalfx-agent-v5
    ```
 
-8. Find the `monitors` section and add in the following
+8. Find the `monitors` section and add in the following:
    ```
     - type: kubernetes-events
       whitelistedEvents:
@@ -148,25 +152,17 @@
    cd ~/workshop/k3s/nginx
    ```
 
-2. You should have the following two files which we will use to deploy an NGINX ReplicaSet
-   ```
-   ubuntu@rwc-k3s:~/workshop/k3s/nginx$ ls -l
-   total 8
-   -rw-r--r-- 1 ubuntu ubuntu  609 Jan 21 17:26 nginx-deployment.yaml
-   -rw-r--r-- 1 ubuntu ubuntu 2153 Jan 21 17:26 nginx.conf
-   ```
-
-3. Create the NGINX configmap using the `nginx.conf` file
+2. Create the NGINX configmap using the `nginx.conf` file
    ```
    kubectl create configmap nginxconfig --from-file=nginx.conf
    ```
 
-4. Create the NGINX deployment
+3. Create the NGINX deployment
    ```
    kubectl create -f nginx-deployment.yaml
    ```
 
-5. Validate the deployment has been successful and that the NGINX pods are running, it should only take around 20 seconds for the pods to transition into a Running state. More bonus points for using the `k9s` terminal UI!
+4. Validate the deployment has been successful and that the NGINX pods are running, it should only take around 20 seconds for the pods to transition into a Running state. More bonus points for using the `k9s` terminal UI!
 
    **Input:**
    ```
@@ -183,7 +179,7 @@
    nginx-deployment-f96cf6966-7z4tm   1/1     Running   0          21s
    ```
 
-6. Next we need to expose port 80 (HTTP)
+5. Next we need to expose port 80 (HTTP)
 
    **Input:**
    ```
@@ -195,7 +191,7 @@
    service/nginx created
    ```
 
-7. Run `kubectl get svc` then make a note of the IP address allocated to NGINX.
+6. Run `kubectl get svc` then make a note of the IP address allocated to NGINX.
    
    **Input:**
    ```
@@ -209,7 +205,7 @@
    nginx        NodePort    10.110.36.62   <none>        80:30995/TCP   8s
    ```
 
-8. Using the IP address reported from **Step #7** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
+7. Using the IP address reported from **Step #7** above, use Apache Benchmark (ab) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times!
    
    **Input:**
    ```
@@ -233,7 +229,7 @@
    Server Port:            30995...
    ```
 
-9. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_ Tip: you can again apply the filter `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP` to focus on only your containers.
+8. Validate you are seeing metrics in the UI by going to _**Dashboards → NGINX → NGINX Servers**_ Tip: you can again apply the filter `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP` to focus on only your containers.
    ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1_l4-nginx-dashboard.png)
 
 ---
