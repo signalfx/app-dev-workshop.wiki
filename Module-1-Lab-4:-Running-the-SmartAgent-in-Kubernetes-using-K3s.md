@@ -54,17 +54,17 @@
    INITIALS=<your initials e.g. GH>
    ```
 
-4. Install the Smart Agent chart with the following configuration values for the chart 
-   (You can now use the access Token you found in Step 2)
+4. Install the Smart Agent chart with the following configuration values for the chart.
    ```
    helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=$INITIALS-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=$REALM  --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent
    ```
 
 5. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
+   **Input**
    ```
    kubectl get pods
    ```
- 
+   **Output**
    ```
    NAME                   READY   STATUS    RESTARTS   AGE
    signalfx-agent-66tvr   1/1     Running   0          7s
