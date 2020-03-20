@@ -104,36 +104,10 @@ __## Summary of this lab:
 
    ```
 
-7. Next we need to configure the `kubernetes-events` monitor for the SmartAgent. We need to edit the SmartAgent configmap.
-   ```
-   kubectl edit configmaps signalfx-agent-v5
-   ```
-
-8. Find the `monitors` section and add in the following:
-   ```
-    - type: kubernetes-events
-      whitelistedEvents:
-        - reason: Killing
-          involvedObjectKind: Pod
-        - reason: Created
-          involvedObjectKind: Pod
-        - reason: ScalingReplicaSet
-          involvedObjectKind: Deployment
-        - reason: SuccessfulCreate
-          involvedObjectKind: ReplicaSet
-        - reason: Scheduled
-          involvedObjectKind: Pod
-        - reason: Started
-          involvedObjectKind: Pod
-        - reason: Pulled
-          involvedObjectKind: Pod
-   ```
-   Use `:wq!` to save the configmap. The SmartAgent will dynamically pick up this change. You can monitor this by repeating **Step #6**.
-
-9. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
+7. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
 ![K8S Clusters Dashboard Link](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters.png)
 
-10. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
+8. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
 ![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters-filter.png)
 
 ---
