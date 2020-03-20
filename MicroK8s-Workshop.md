@@ -1,7 +1,7 @@
 __## Summary of this lab:
-* Download the workshop and configure Kubernetes ([K3s](https://k3s.io/)) environment.  
-* Use the SignalFx Helm chart to install the Smart Agent in K3s.
-* Deploy a NGINX ReplicaSet into K3s and confirm the auto discovery of your NGINX deployment.
+* Download the workshop and configure Kubernetes ([MicroK8s](https://microk8s.io/)) environment.  
+* Use the SignalFx Helm chart to install the Smart Agent in MicroK8s.
+* Deploy a NGINX ReplicaSet into MicroK8s and confirm the auto discovery of your NGINX deployment.
 * Run a benchmark test to create metrics and confirm them streaming into SignalFX!
 
 ---
@@ -18,7 +18,7 @@ __## Summary of this lab:
 
 3. Launch the Multipass instance which will run Kubernetes. **Note:** Use `[YOUR-INITIALS]-microk8s` this is so the value of the instance hostname is unique e.g. `rwc-microk8s`
    ```bash
-   multipass launch --name [YOUR-INITIALS]-k3s --cloud-init cloud-init-microk8s.yaml --cpus=4 --mem=2G
+   multipass launch --name [YOUR-INITIALS]-microk8s --cloud-init cloud-init-microk8s.yaml --cpus=4 --mem=2G
    ```
 
 4. Once the instance has been successfully created shell into it.
@@ -139,7 +139,7 @@ __## Summary of this lab:
 ---
 
 ## Step 4: Start your NGINX!
-1. Still within the k3s shell session, change into the `nginx` directory
+1. Still within the Microk8s shell session, change into the `nginx` directory
    ```bash
    cd ~/workshop/k3s/nginx
    ```
