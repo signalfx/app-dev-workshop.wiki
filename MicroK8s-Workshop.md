@@ -29,6 +29,7 @@ __## Summary of this lab:
 5. Set up MicroK8s. First create an alias for `kubectl`.
    ```
    alias kubectl='microk8s.kubectl'
+   ```
    Then create `KUBECONFIG` environment variable so `kubectl` can find your cluster.
    ```
    microk8s.config > .kube/config
