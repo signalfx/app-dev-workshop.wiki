@@ -1,4 +1,4 @@
-__## Summary of this lab:
+## Summary of this lab:
 * Download the workshop and configure Kubernetes ([K3s](https://k3s.io/)) environment.  
 * Use the SignalFx Helm chart to install the Smart Agent in K3s.
 * Deploy a NGINX ReplicaSet into K3s and confirm the auto discovery of your NGINX deployment.
