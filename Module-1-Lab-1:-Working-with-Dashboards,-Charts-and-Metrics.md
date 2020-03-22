@@ -170,34 +170,26 @@ Then, in the Metrics sidebar on the right, enter "demo" and click on the search 
 
 Observe that the Find Metrics option is pre selected
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-25.png)
  
-
- 
-
 The metrics search is showing 3 metrics with demo in the name
 
 Select demo.trans.count and click on the Add Plot green button
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-26.png)
  
-
- 
-
 Click on the blue eye icon next to C to hide that Signal, and on the greyed eye icon for Signal A to show it
 
 Filter the Paris datacenter (see step 12 above if you need help with this) and function percentile 95 (see step 13 above) and enter 1h in the Time frame for the entire chart
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-27.png)
  
-
- 
-
 We see that there is a correlation between latency and number of transactions! Hooray!
 Likewise we could check Find Events and find events like deployment events etc. to correlate with.
 
 Click on the  icon to collapse the Metrics sidebar
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-28.png)
 
 Let's take a look at SignalFlow - the analytics language of SignalFx that can be used to setup monitoring as code.
 
