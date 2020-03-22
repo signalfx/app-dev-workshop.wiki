@@ -73,11 +73,9 @@ In Activate...click on Activate Alert Rule
 If you want to get alerts quicker you can click back on Alert Settings and lower the value from 290 to say 280.
 If you change the Time to 1h you can see how many alerts you will be getting with the threshold you have chosen based on the metics from the last 1 hour.
 
-Hover over ALERTS in the top menu and then on Detectors
+Hover over ALERTS in the top menu and then click on Detectors
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-10.png) 
 
 You will see you alert detector listed here.
 
