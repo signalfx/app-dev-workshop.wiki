@@ -24,4 +24,4 @@ There are times when you, for a period of time, don't want to be disturbed by no
 
 10. **Congratulations!** You have now resumed your alert notifications!
 
-Once you finish with this Lab, please proceed to Lab 4
+Continue the workshop with [Running the SmartAgent in Kubernetes](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-4:-Running-the-SmartAgent-in-Kubernetes-using-K3s)
