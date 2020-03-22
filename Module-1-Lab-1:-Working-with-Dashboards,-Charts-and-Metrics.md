@@ -235,5 +235,7 @@ Enter a new name for your dashboard and click on Done
 
 Congratulations! You have created your first chart and dashboard!
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-36.png) 
+
 ***
 Continue the workshop with [Working with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-2:-Working-with-Detectors) 
