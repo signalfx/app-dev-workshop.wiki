@@ -145,12 +145,10 @@ We now have a better view of our two plots
 
 Let's now plot the difference of all metric values for a day with 7 days between
 
-Click on Enter Formula then enter A-B (A minus B) and hide (deselect) all Signals using the eye , except C
+Click on Enter Formula then enter A-B (A minus B) and hide (deselect) all Signals using the eye, except C
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-22.png)
  
-
- 
-
 We now see only the difference of all metric values of A and B being plotted. We see that we have some negative values on the plot because a metric value of B has some times larger value than the metric value of A at that time.
 If you click on DATA TABLE you can swipe horizontally along the X axis to see the metric values at different times.
 
@@ -159,16 +157,12 @@ By doing so we will the difference between the metric values for a period of 24 
 
 In the PLOT EDITOR for C click on Add Analytics and choose Absolute Value
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-23.png)
  
-
- 
-
 You will see the C plot now having only positive values
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-24.png)
  
-
- 
-
 >>>Let's now overlay metrics and events to our initial plot to see if there is any correlation with high latency<<<<
 
 To discover and add new metrics to the chart from the ones that are being sent to SignalFx already, click on Browse on the bottom of the screen
