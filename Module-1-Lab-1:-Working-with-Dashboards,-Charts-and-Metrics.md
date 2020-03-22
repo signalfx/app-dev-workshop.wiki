@@ -8,8 +8,7 @@ Logon to the SignalFx organization you have been invited to
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
 You will see a number of prebuilt dashboards
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Charts-Overview.png)
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/Lab1-1.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-1.png)
 
 If you are getting metrics already through cloud API integration or the Smart Agent you will see relevant dashboards for the services you are getting metrics for in SignalFx.
 
@@ -19,7 +18,7 @@ Among the dashboards there you will see a Dashboard group called Sample Data. Th
 
 In the All Dashboards window expand the Sample Data dashboard group by clicking on it, and then click on Intro to SignalFx dashboard
  
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Sample-data.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-2.png)
 
 You will see a selection of sample charts. To learn more about charts you can click on the Intro to SignalFx, Part 1, 2 and Part 3 dashboards and read the description of the charts and its metrics.
 
