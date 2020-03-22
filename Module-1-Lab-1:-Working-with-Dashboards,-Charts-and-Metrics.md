@@ -36,22 +36,25 @@ In the SAMPLE CHARTS dashboard you see a selection of charts that shows the diff
 
 Let's work on a specific chart.
 
-Click on the three dots (...) on the Latency histogram chart (circled in the screenshot above) and then on Open. You will see the plot options, current plot and signal (metric) for the Latency histogram chart.
+Click on the three dots (...) on the Latency histogram chart (circled in the screenshot above) and then on Open. You will see the plot options, current plot and signal (metric time series) for the Latency histogram chart.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-4.png)
 
 ***
 
 Click on the different chart type icons to explore each of the visualisations
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-buttons.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-5.png)
  
 See how the chart changes. You can use different ways to visualise your metrics - you choose which chart type fits best for the visualisation you want to have.
 For more info on the different chart types see: [Choosing a chart type](https://docs.signalfx.com/en/latest/charts/chart-planning-creating.html#choosing-a-chart-type)
 
 Click on Line chart type and you will see the line plot.
+
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-6.png)
+
 In the PLOT EDITOR tab under Signal you see the metric Signal (time series) demo.trans.latency we are currently plotting.
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-line-plot.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-7.png)
 
 ---
 ## Step 2: How to create Charts and Dashboards
