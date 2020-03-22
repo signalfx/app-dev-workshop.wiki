@@ -79,6 +79,8 @@ Hover over ALERTS in the top menu and then click on Detectors
 
 You will see you alert detector listed here.
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-11.png) 
+
 Congrats! You have created your first alert detector and activated it!
 
 ***
