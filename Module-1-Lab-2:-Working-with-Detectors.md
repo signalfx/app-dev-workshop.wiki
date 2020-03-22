@@ -121,3 +121,6 @@ Hover over ALERTS in the top menu and then on Detectors
 You will see you alert detector listed here.
 
 Congrats! You have created your first alert detector and activated it!
+
+***
+Continue the workshop with [Working with Muting Rules](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-3:-Working-with-Muting-Rules)
