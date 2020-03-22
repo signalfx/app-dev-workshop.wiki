@@ -52,7 +52,7 @@ Click on Line chart type and you will see the line plot.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-6.png)
 
-In the PLOT EDITOR tab under Signal you see the metric Signal (time series) demo.trans.latency we are currently plotting.
+In the PLOT EDITOR tab under Signal you see the metric time series demo.trans.latency we are currently plotting.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-7.png)
 
