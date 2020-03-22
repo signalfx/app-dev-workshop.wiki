@@ -113,15 +113,15 @@ Click on ... and then on Clone in the dropdown to clone that Signal
 
 You will see a new row identical to A, called B, both visible  and plotted
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-twins.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-16.png)
  
 For the B Signal, In F(x) add the analytic function Timeshift and enter 7d (7 days = 1 week), and click outside to confirm
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-time-travel.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-17.png)
 
 Click on the cogwheel  on the far right, and choose a color, say pink, from Plot Color, to change color for the plot of B
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-pink.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-18.png)
  
 Click on Close
 
@@ -130,11 +130,11 @@ Click on Close
 Click on the field next to Time and choose Past Day from the dropdown
 We now see datapoint for A for the last day (rolling) as a blue plot, and 7 days ago in pink 
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-past-day-lines.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-19.png)
 
 Click on Area chart icon
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Past-day-area.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-20.png)
 
 We now have a better view of our two plots
 
