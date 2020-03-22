@@ -94,11 +94,11 @@ Let's now select the Paris datacenter to do some analytics - for that we will us
 Let's go back to the PLOT EDITOR tab
 Click on Add filter, wait until it automatically populates, choose demo_datacenter, and then Paris
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-wealwayshaveparis.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-13.png)
 
 In the F(x) column, add the analytic function Percentile:Aggregation, and leave the value to 95 (click outside to confirm)
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Paris-p90.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-14.png)
 
 
 For info on the Percentile function and the other functions see:[Analytics reference](https://docs.signalfx.com/en/latest/reference/analytics-docs/analytics-reference.html )
@@ -108,7 +108,8 @@ For info on the Percentile function and the other functions see:[Analytics refer
 Let's now compare with older metrics.
 
 Click on ... and then on Clone in the dropdown to clone that Signal
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Clonewars.png)
+
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-15.png)
 
 You will see a new row identical to A, called B, both visible  and plotted
 
