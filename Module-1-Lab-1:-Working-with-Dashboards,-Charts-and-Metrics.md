@@ -209,36 +209,31 @@ Click on View Builder to go back to the UI Signal builder
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-31.png) 
 
- 
-
- 
-
- 
+***
 
 Let's now save our chart.
 
-Click on  and enter a name for you chart, like 'My Latency Chart' and click OK
+Click on Save as... and enter a name for your chart, use your initials like '<your initials>'s Latency Chart' and click OK
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-32.png) 
  
-
- 
-
 In the next window...
 
-Find your name in the list and select it, then click Ok
+Find your email address in the list and select it, then click Ok
 
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-33.png) 
 
- 
+You will immediately be transported to the dashboard created under your selected group (make sure the group name on the top left is your email) 
 
-You will immediately be transported to the dashboard created under your selected group (make sure the group name on the top right is your email)
+Last but not least, change the dashboard's name, by clicking the ... icon on the top right and selecting Dashboard Info
 
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-34.png) 
 
- 
+Enter a new name for your dashboard and click on Done
 
-Last but not least, we will change the dashboard's name, by clicking the ... icon on the top right and selecting Dashboard Info
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-35.png) 
 
 Congratulations! You have created your first chart and dashboard!
+
 ***
 Continue the workshop with [Working with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-2:-Working-with-Detectors) 
