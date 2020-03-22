@@ -128,13 +128,16 @@ Click on Close
 ***
  
 Click on the field next to Time and choose Past Day from the dropdown
-We now see datapoint for A for the last day (rolling) as a blue plot, and 7 days ago in pink 
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-19.png)
 
-Click on Area chart icon
+We now see datapoint for A for the last day (rolling) as a blue plot, and 7 days ago in pink 
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-20.png)
+
+Click on Area chart icon
+
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-21.png)
 
 We now have a better view of our two plots
 
