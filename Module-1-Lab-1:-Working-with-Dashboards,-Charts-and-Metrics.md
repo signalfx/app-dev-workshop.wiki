@@ -250,3 +250,4 @@ Last but not least, we will change the dashboard's name, by clicking the ... ico
 
 Congratulations! You have created your first chart and dashboard!
 ***
+Continue the workshop with [Working with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-2:-Working-with-Detectors) 
