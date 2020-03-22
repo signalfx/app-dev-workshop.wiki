@@ -1,8 +1,8 @@
 ## Summary of this lab:
-* Introduction to the SignalFX Dashboards and charts
+* Introduction to the SignalFx Dashboards and charts
 * How to create Charts and Dashboards
 ---
-## Step 1: Introduction to the SignalFX environment  
+## Step 1: Introduction to the SignalFx environment  
 Logon to the SignalFx organization you have been invited to
 
 Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the bottom
