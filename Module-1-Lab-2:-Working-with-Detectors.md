@@ -9,55 +9,42 @@ In DASHBOARDS click on your dashboard group (the one with your email address) an
 
 OR 
 
-Search for your previously created dashboard's name, and click on that dashboard's name in the results
+Search for your previously created dashboard's name, and click on that dashboard's name in the results.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-1.png)
  
 Once you see the chart...
-
-Click on the bell icon  on your chart and on New Detector From Chart - ADD YOUR INITIALS TO THE NAME (see next step)
-We are going to create a new alert detector from the chart
+Click on the bell icon  on your chart and on New Detector From Chart - ADD YOUR INITIALS TO THE NAME (see next step).
+We are going to create a new alert detector from the chart.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-2.png) 
 
-IMPORTANT - In the window that opens, add your initials in front of the proposed text, and click on Create Alert Rule
-It should be something like this: LI's Latency Chart Detector
+IMPORTANT - In the window that opens, add your initials in front of the proposed text, and click on Create Alert Rule.
+It should be something like this: LI's Latency Chart Detector.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-3.png)  
 
-In the detector window, inside 
-
-Alert signal,
-
- the signal we will alert on is marked with a bell.
-The bell in the 'Alert on' column indicates which Signal is being used to generate the alert
+In the detector window, inside Alert signal, the signal we will alert on is marked with a bell.
+The bell in the 'Alert on' column indicates which Signal is being used to generate the alert.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-4.png)  
 
-Click on Proceed to Alert Condition
-
-On 
-
-Alert Condition,
-
- click on Static Threshold and then on Proceed to Alert Settings
+Click on Proceed to Alert Condition.
+On Alert Condition, click on Static Threshold and then on Proceed to Alert Settings.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-5.png)  
 
-In 
-
-Alert Settings,
-
- enter the value "290" in the Threshold box
+In Alert Settings, enter the value "290" in the Threshold box and change Time on top right to past day.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-6.png)   
 
 Once you set an alert condition, SignalFx shows how many alerts you would get based on the current settings, and in the timeframe set on the upper right corner - in this case, the past day.
 Immediately, the platform will start analysing the signals with the current settings, and perform something we call a Pre-flight Check, This enables me to test the alert conditions using the historical data in the platform, to ensure the settings are logical and will not inadvertently generate an alert storm, removing the guess work from configuring alerts in a simple but very powerful way, only available using SignalFx.
 
-I can see that based on my current settings, the amount of alerts I would’ve received in 1 day would've been around 17.
+I can see that based on my current settings, the amount of alerts I would’ve received in 1 day would've been around 18.
 
-To read more about Detector Previews, please visit this link.
+To read more about Detector Previews, please visit this link:
+https://docs.signalfx.com/en/latest/detect-alert/set-up-detectors.html#previewing-the-results-of-a-detector
 
 Click on Proceed to Alert Message
 
@@ -79,11 +66,7 @@ You can check this out by going to the INTEGRATIONS tab of the top menu, and see
 
 Click on Proceed to Alert Activation
 
-In 
-
-Activate...
-
- click on Activate Alert Rule
+In Activate...click on Activate Alert Rule
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l2-9.png)  
  
