@@ -36,7 +36,7 @@ In the SAMPLE CHARTS dashboard you see a selection of charts that shows the diff
 
 Let's work on a specific chart.
 
-Click on the three dots (...) on the Latency histogram chart (circled in the screenshot above) and then on Open. You will see the plot options, current plot and signal (metric time series) for the Latency histogram chart.
+Click on the three dots (...) on the Latency histogram chart (circled in the screenshot above) and then on Open. You will see the plot options, current plot and signal (metric) for the Latency histogram chart.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-4.png)
 
@@ -52,7 +52,7 @@ Click on Line chart type and you will see the line plot.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-6.png)
 
-In the PLOT EDITOR tab under Signal you see the metric time series demo.trans.latency we are currently plotting.
+In the PLOT EDITOR tab under Signal you see the metric demo.trans.latency we are currently plotting.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-7.png)
 
@@ -60,19 +60,22 @@ In the PLOT EDITOR tab under Signal you see the metric time series demo.trans.la
 ## Step 2: How to create Charts and Dashboards
 Let's now create a new chart and save it in a new dashboard!
 
-Click on the plus  icon and from the drop down, click on Chart
+Click on the plus icon and from the drop down, click on Chart
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M-l1-New-chart.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-8.png)
  
 You will now see a chart template like the following. 
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Empty-chart.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-9.png)
 
 ***
  
 Let's enter a metric to plot. We are going to use the same metric we saw in step 7, namely demo.trans.latency
 
 In the PLOT EDITOR tab under Signal enter demo.trans.latency
+
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-10.png)
+
 You will instantly see a number of Line plots, like below. The number "18 ts" indicates that we are plotting 18 metric time series in the chart.
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M-L1-demo-trans-latency.png)
