@@ -9,6 +9,7 @@ Hover over DASHBOARDS in the top menu, and then click on All Dashboards at the b
 You will see a number of prebuilt dashboards
 
 ![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-Charts-Overview.png)
+https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/Lab1-1.png
 
 If you are getting metrics already through cloud API integration or the Smart Agent you will see relevant dashboards for the services you are getting metrics for in SignalFx.
 
