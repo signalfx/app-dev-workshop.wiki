@@ -78,11 +78,11 @@ In the PLOT EDITOR tab under Signal enter demo.trans.latency
 
 You will instantly see a number of Line plots, like below. The number "18 ts" indicates that we are plotting 18 metric time series in the chart.
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M-L1-demo-trans-latency.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-11.png)
 
 Click on the DATA TABLE tab
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M-1-l1-demo-trans-data-table.png) 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-12.png)
 
 You see now 18 rows, each representing a metics time series with a number of columns. If you swipe over the plot horizontally you will see the metrics in these columns at different times.
 In the demo_datacenter column you see that there are two data centers, Paris and Tokyo, for which we are getting metrics.
