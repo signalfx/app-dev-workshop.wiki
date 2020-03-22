@@ -195,23 +195,19 @@ Let's take a look at SignalFlow - the analytics language of SignalFx that can be
 
 Click on View SignalFlow
 
- 
-
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-29.png)
 
 You will see the SignalFlow code that composes the chart we were working on
 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-30.png)
  
-
- 
-
 ...this is the analytics language of SignalFx. Between the many benefits it provides, It can be used to setup monitoring as code. In the next lab we will see it being used in action.
 For more info on SignalFlow see:
 https://docs.signalfx.com/en/latest/getting-started/concepts/analytics-signalflow.html#signalflow-analytics-language
 
 Click on View Builder to go back to the UI Signal builder 
 
- 
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-31.png) 
 
  
 
