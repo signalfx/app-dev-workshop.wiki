@@ -28,7 +28,7 @@ Let's take a look at the Sample charts
 
 Click on the Sample charts dashboard name
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-chart-dots.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-3.png)
 
 In the SAMPLE CHARTS dashboard you see a selection of charts that shows the different styles, colours and formats you can apply to the different visualisations available.
 
@@ -36,9 +36,9 @@ In the SAMPLE CHARTS dashboard you see a selection of charts that shows the diff
 
 Let's work on a specific chart.
 
-Click on the three dots (...) on the Latency histogram chart (circled in the screenshot above) and then on Open
+Click on the three dots (...) on the Latency histogram chart (circled in the screenshot above) and then on Open. You will see the plot options, current plot and signal (metric) for the Latency histogram chart.
 
-![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-latency-chart.png)
+![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l1-4.png)
 
 ***
 
