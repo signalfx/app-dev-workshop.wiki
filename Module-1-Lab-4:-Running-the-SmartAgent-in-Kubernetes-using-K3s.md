@@ -183,7 +183,7 @@
    
    **Input:**
    ```
-   ab -n1000 -c20 http://10.110.36.62/
+   ab -n1000 -c20 http://<INSERT_IP_ADDRESS>/
    ```
 
    **Output:** 
