@@ -26,20 +26,6 @@ __## Summary of this lab:
    multipass shell [YOUR-INITIALS]-microk8s
    ```
 
-5. Set up MicroK8s. First create install the MetalLB LoadBalancer and Registry:
-   ```
-   microk8s.enable metallb registry
-   ```
-   Then create `KUBECONFIG` environment variable so `kubectl` can find your cluster.
-   ```
-   microk8s.config > .kube/config
-   export KUBECONFIG=/home/ubuntu/.kube/config
-   ```
-   The finally create an alias for 'kubectl'
-   ```
-   alias kubectl='microk8s.kubectl'
-   ```
-
 ---
 
 ## Step 2: I’ve got the key, I’ve got the secret!
