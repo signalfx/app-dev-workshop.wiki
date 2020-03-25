@@ -24,6 +24,8 @@ Instrument as per our [Node.js instrumentation guide][]:
       url: `${process.env.SIGNALFX_AGENT_HOST}:9080/v1/trace`
     })
     ```
+    
+    Review the K8S configuration in `k8s/knote.yaml` and observe the environment variables used in `index.js` are set there.
 
 [Node.js instrumentation guide]: https://github.com/signalfx/signalfx-nodejs-tracing#usage
 [knote]: https://github.com/learnk8s/knote-js/tree/master/04-05
@@ -45,9 +47,9 @@ The workshop multipass instance comes with a local docker registry running on `l
 	docker push localhost:32000/knote-js:3.0.0
 	```
 
-## Deploy the app on K8S
+## Deploy the Node.js app on K8S
 
-1. From the `workshop/apm/js` directory, review the K8S configuration from `k8s/knote.yaml` and replace `[INITIALS]` with your actual initals.
+1. From the `workshop/apm/js` directory, review  from `k8s/knote.yaml` again and replace `[INITIALS]` with your actual initals.
 
 2. Then apply the configuration:
 
@@ -68,7 +70,7 @@ The workshop multipass instance comes with a local docker registry running on `l
 	echo $IP
 	```
 
-4. At this point the app is running, validate this:
+4. Validate that the app is running:
 
 	```bash
 	curl -L http://$IP/
@@ -80,13 +82,15 @@ The workshop multipass instance comes with a local docker registry running on `l
 	<html><head><title></title><link rel="stylesheet" href="tachyons.min.css"/></head><body class="ph3 pt0 pb4 mw7 center sans-serif"><h1 class="f2 mb0"><span class="gold">k</span>note</h1><p class="f5 mt1 mb4 lh-copy">A simple note-taking app.</p><form action="/note" method="POST" enctype="multipart/form-data"><ol class="list pl0"><li class="mv3"><label class="f6 b db mb2" for="image">Upload an image</label><input class="f6 link dim br1 ba b--black-20 ph3 pv2 mb2 dib black bg-white pointer" type="file" name="image"/><input class="f6 link dim br1 ba bw1 ph3 pv2 mb2 dib black bg-white pointer ml2" type="submit" value="Upload" name="upload"/></li><li class="mv3"><label class="f6 b db mb2" for="description">Write your content here</label><textarea class="f4 db border-box hover-black w-100 measure ba b--black-20 pa2 br2 mb2" rows="5" name="description"></textarea><input class="f6 link dim br1 ba bw1 ph3 pv2 mb2 dib black bg-white pointer" type="submit" value="Publish" name="publish"/></li></ol></form><ul class="list pl0"><p class="f6 b db mb2">Notes</p></ul></body></html>
 	```
 
-5. This is a simple note taking app, so let's make some notes by adding random words a few times:
+## Test the running Node.js app 
+
+1. This is a simple note taking app, so let's make some notes by adding random words a few times:
 
 	```bash
 	curl -L -F"image=" -F"description=$(shuf -n1 /usr/share/dict/words)" http://$IP/note
 	```
 
-6. If you curl the app again you should now see a list of notes after the above markup:
+2. If you curl the app again you should now see a list of notes after the above markup:
 
 	```html
 	…
@@ -102,7 +106,7 @@ The workshop multipass instance comes with a local docker registry running on `l
 	</p></li><li class="mv3 bb bw2 b--light-yellow bg-washed-yellow ph4 pv2"><p class="measure"><p>tramped</p>
 	```
 
-7. Let's simulate load for the app:
+3. Let's simulate load for the app:
 
 	```bash
 	ab -n 1000 -c 20 http://$IP/
@@ -112,4 +116,10 @@ At this point you should see traffic in your µAPM view.
 
 ## Explore the sample python app
 
-##
+## Instrument the python app
+
+## Build the Docker image for the Python app
+
+## Deploy the Python app on K8S
+
+## Test the running Python app
