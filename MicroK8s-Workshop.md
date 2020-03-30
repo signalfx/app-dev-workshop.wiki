@@ -52,11 +52,12 @@ __## Summary of this lab:
    export ACCESS_TOKEN=<token from Step 2>
    export REALM=<realm from Step 2>
    export INITIALS=<your initials e.g. GH>
+   export VERSION=<latest Smart Agent version e.g. 5.0.4>
    ```
 
 4. Install the Smart Agent chart with the following configuration values for the chart.
    ```
-   helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=APP-DEV-WORKSHOP --set kubernetesClusterName=$INITIALS-AD-WORKSHOP --set signalFxRealm=$REALM --set traceEndpointUrl=https://ingest.$REALM.signalfx.com/v2/trace signalfx-agent signalfx/signalfx-agent -f workshop/microk8s/values.yaml
+   helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=APP-DEV-WORKSHOP --set kubernetesClusterName=$INITIALS-AD-WORKSHOP --set agentVersion=$VERSION --set signalFxRealm=$REALM --set traceEndpointUrl=https://ingest.$REALM.signalfx.com/v2/trace signalfx-agent signalfx/signalfx-agent -f workshop/microk8s/values.yaml
    ```
 
 5. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
