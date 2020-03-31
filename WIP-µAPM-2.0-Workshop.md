@@ -6,17 +6,17 @@ In this module we will instrument a Node.js and a Python application that run on
 
 We are using a slightly modified version of [knote][] from a [Node.js on K8S Tutorial][]. It is located in the `apm/js` directory. The app itself is in `app/index.js`. It also has configuration for running on kubernetes in the folder `k8s` and a `Dockerfile` for building the image.
 
-## Instrument the Node.js app
+## Review instrumented Node.js app
 
-Instrument as per our [Node.js instrumentation guide][]:
+The app is instrumented as per our [Node.js instrumentation guide][]:
 
-1. Install the required package dependency as part of the docker image build:
+1. `Dockerfile` installs the required package dependency as part of the docker image build:
 
     ```bash
     npm i -S signalfx-tracing
     ```
 
-2. Set up the OpenTracing instrumentation in `app/index.js` before requiring any other packages:
+2. Sets up the OpenTracing instrumentation in `app/index.js` before requiring any other packages:
 
     ```javascript
     const tracer = require('signalfx-tracing').init({
@@ -33,18 +33,18 @@ Instrument as per our [Node.js instrumentation guide][]:
 
 ## Build the Docker image for the Node.js app
 
-The workshop multipass instance comes with a local docker registry running on `localhost:32000`. Docker is pre-configured to obtain images from this registry.
+The workshop multipass instance comes with a local docker registry running on `registry.local:5000`. Docker is pre-configured to obtain images from this registry.
 
 1. Let's build the images for our app:
 
 	```bash
-	docker build . -t localhost:32000/knote-js:3.0.0
+	docker build . -t registry.local:5000/knote-js:3.0.0
 	```
 
 2. Then transfer them to the registry with:
 
 	```bash
-	docker push localhost:32000/knote-js:3.0.0
+	docker push registry.local:5000/knote-js:3.0.0
 	```
 
 ## Deploy the Node.js app on K8S
