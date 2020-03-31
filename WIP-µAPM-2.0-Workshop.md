@@ -49,7 +49,7 @@ The workshop multipass instance comes with a local docker registry running on `r
 
 ## Deploy the Node.js app on K8S
 
-1. From the `workshop/apm/js` directory, review  from `k8s/knote.yaml` again and replace `[INITIALS]` with your actual initals.
+1. From the `workshop/apm/js` directory, review `k8s/knote.yaml` again and replace `[INITIALS]` with your actual initals.
 
 2. Then apply the configuration:
 
