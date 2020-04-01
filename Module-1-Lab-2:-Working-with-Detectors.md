@@ -1,7 +1,8 @@
 ## Summary of this lab:
 * Create a Detector from one of you charts
-* ...
+
 ---
+
 ## Step 1: Create a Detector from one of your charts
 Logon to your account in SignalFx, and click on DASHBOARDS in the menu.
 
