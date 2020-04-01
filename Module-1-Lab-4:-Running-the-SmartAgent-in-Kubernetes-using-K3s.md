@@ -38,23 +38,21 @@
 ---
 
 ## Step 3: Take the Helm!
-1. Install the agent using the SignalFx Helm chart. Firstly, add the SignalFx Helm chart repository to Helm.
-   ```
-   helm repo add signalfx https://dl.signalfx.com/helm-repo
-   ```
-
-2. Ensure the latest state of the repository
-   ```
-   helm repo update
-   ```
-3. Create the following variables to use in the proceeding helm install command:
+1. Create the following variables to use in the proceeding helm install command:
    ```
    export ACCESS_TOKEN=<token from Step 2>
    export REALM=<realm from Step 2>
    export INITIALS=<your initials e.g. GH>
    export VERSION=<Smart Agent version e.g. 5.0.4>
    ```
-
+2. Install the agent using the SignalFx Helm chart. Firstly, add the SignalFx Helm chart repository to Helm.
+   ```
+   helm repo add signalfx https://dl.signalfx.com/helm-repo
+   ```
+3. Ensure the latest state of the repository
+   ```
+   helm repo update
+   ```
 4. Install the Smart Agent chart with the following configuration values for the chart.
    ```
    helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=$INITIALS-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=$REALM  --set agentVersion=5.0.4 --set traceEndpointUrl=https://ingest.$REALM.signalfx.com/v2/trace --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent -f workshop/k3s/values.yaml
