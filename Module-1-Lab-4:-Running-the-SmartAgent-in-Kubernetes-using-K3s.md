@@ -4,7 +4,7 @@
 * Deploy a NGINX ReplicaSet into K3s and confirm the auto discovery of your NGINX deployment.
 * Run a benchmark test to create metrics and confirm them streaming into SignalFX!
 
-If you have been given access to the workshop instance on AWS Ec2 please go to step 2.
+If you have been given access to the workshop instance on AWS Ec2, please login and go to step 2.
 
 ---
 
