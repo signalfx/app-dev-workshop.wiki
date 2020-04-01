@@ -12,8 +12,8 @@
 
 1. Install [Multipass][] for your OS -  On a Mac you can install via [brew][], e.g. `brew cask install multipass`
 
-Multipass: https://multipass.run/
-brew: https://brew.sh
+[Multipass]: https://multipass.run/
+[brew]: https://brew.sh
 
 2. Clone the workshop repo:
 
@@ -61,10 +61,12 @@ brew: https://brew.sh
 
 ## Step 3: Deploy SignalFx Smart Agent via install script on a VM
 
-    ```bash
-    curl -sSL https://dl.signalfx.com/signalfx-agent.sh > /tmp/signalfx-agent.sh
-    sudo sh /tmp/signalfx-agent.sh --realm $REALM $ACCESS_TOKEN
-    ```
+SignalFx maintains a shell script to install on supported distributions:
+
+```
+curl -sSL https://dl.signalfx.com/signalfx-agent.sh > /tmp/signalfx-agent.sh
+sudo sh /tmp/signalfx-agent.sh --realm $REALM $ACCESS_TOKEN
+```
 
 1. Once the installation is complete, validate the agent is running.
 
