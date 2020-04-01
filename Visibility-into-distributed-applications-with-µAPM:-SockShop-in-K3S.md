@@ -95,7 +95,7 @@ The parameter `-c` controls the amount of concurrent clients and `-r` the amount
 
 How do you correlate Service performance with Infrastructure?
 
-3. Troubleshoot a service. Let's stress the sock shop a bit. Increase the amount of clients running for the load test to something ludicrous (40+ seems to do the trick). What happens with the services? Troubleshoot a service with a higher error rate. Also review the service dependencies.
+3. Troubleshoot a service. Let's stress the sock shop a bit. Increase the amount of clients running for the load test to something ludicrous (1000+ seems to do the trick). What happens with the services? Troubleshoot a service with a higher error rate. Also review the service dependencies.
 
 ![µAPM Service Dashboard](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m2-troubleshoot.png)
 
