@@ -129,7 +129,7 @@ In the SignalFX UI, go to Infrastructure, Hosts and make sure you see your multi
 
     ```
     sed -i -e 's/\[INITIALS\]/'"$INITIALS"'/' k3s/values.yaml
-    helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=$INITIALS-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=$REALM  --set agentVersion=5.0.4 --set traceEndpointUrl=https://ingest.$REALM.signalfx.com/v2/trace --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent -f k3s/values.yaml
+    helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=SFX-WORKSHOP --set kubernetesClusterName=$INITIALS-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250 --set signalFxRealm=$REALM --set agentVersion=5.0.4 --set traceEndpointUrl=https://ingest.$REALM.signalfx.com/v2/trace --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent -f k3s/values.yaml
     ```
 
 4. You can monitor the progress of the deployment by running `kubectl get pods` which should typically report a new pod is up and running after about 30 seconds. Ensure the status is reported as Running before continuing.
