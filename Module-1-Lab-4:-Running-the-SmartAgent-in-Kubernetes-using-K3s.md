@@ -58,7 +58,7 @@ If you have been given access to the workshop instance on AWS Ec2, please follow
    ```
 4. Install the Smart Agent chart with the following configuration values for the chart.
    ```
-   sed -i -e 's/\[INITIALS\]/'"$INITIALS"'/' k3s/values.yaml
+   sed -i -e 's/\[INITIALS\]/'"$INITIALS"'/' workshop/k3s/values.yaml
    helm install --set signalFxAccessToken=$ACCESS_TOKEN --set clusterName=$INITIALS-SFX-WORKSHOP --set kubeletAPI.url=https://localhost:10250  --set signalFxRealm=$REALM  --set agentVersion=$VERSION --set traceEndpointUrl=https://ingest.$REALM.signalfx.com/v2/trace --set gatherDockerMetrics=false signalfx-agent signalfx/signalfx-agent -f workshop/k3s/values.yaml
    ```
 
