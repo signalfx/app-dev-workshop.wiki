@@ -113,6 +113,12 @@ In the SignalFX UI, go to Infrastructure, Hosts and make sure you see your multi
 
 ## Step 5: Take the Helm!
 
+0. Stop the agent running on the host
+
+```
+service signalfx-agent stop
+```
+
 1. Install the agent using the SignalFx Helm chart. Firstly, add the SignalFx Helm chart repository to Helm.
 
     ```
