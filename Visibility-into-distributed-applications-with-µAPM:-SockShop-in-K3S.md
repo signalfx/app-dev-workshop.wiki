@@ -77,10 +77,10 @@ and it should respond with HTML markup:
 
 ## Step 3: Apply load on Sock Shop
 
-Use a load test for sock shop.
+Use a load test for sock shop. 
 
 ```
-docker run --rm weaveworksdemos/load-test -d 5 -h $SOCKS_ENDPOINT -c 15 -r 1000
+kubectl run load-test --rm -i --tty --image weaveworksdemos/load-test -- -d 5 -h $SOCKS_ENDPOINT -c 15 -r 1000
 ```
 
 The parameter `-c` controls the amount of concurrent clients and `-r` the amount of requests sent. To apply continuous load just set `-r` to some higher number.
