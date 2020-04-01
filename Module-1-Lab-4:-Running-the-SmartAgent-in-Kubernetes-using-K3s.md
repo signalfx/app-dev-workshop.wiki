@@ -114,11 +114,20 @@ If you have been given access to the workshop instance on AWS Ec2, please follow
    time="2020-03-15T11:30:29Z" level=info msg="Starting K8s API resource sync"
    ```
 
-7. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
-![K8S Clusters Dashboard Link](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters.png)
+7. In the SignalFx UI, goto _**INFRASTRUCTURE → Kubernetes Navigator → Cluster Map**_ and open the Kubernetes Navigator Cluster Map to ensure metrics are being sent. 
 
-8. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
-![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters-filter.png)
+![Selecting the Kubernetes Navigator Map](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-select-kubenetes-map.jpg)
+
+***
+
+Validate that your cluster is discovered and shown (In a workshop you can see many more clusters) by finding your cluster by searching for `YOUR-INITIALS]-SFX-WORKSHOP`:
+
+![Find Your Cluster](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-All-clusters.jpg)
+
+***
+
+8. If there are many clusters you can use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP` or do this by clicking on the blue cross ![blue cross](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-blue-cross.jpg) after selecting your cluster with your mouse. 
+![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-Selecting-K3-cluster.jpg)
 
 ---
 
