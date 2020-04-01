@@ -47,6 +47,7 @@ If you have been given access to the workshop instance on AWS Ec2, please follow
    export INITIALS=<your initials e.g. GH>
    export VERSION=<Smart Agent version e.g. 5.0.4>
    ```
+   The latest version of the Smart Agent can be found on [GitHub](https://github.com/signalfx/signalfx-agent/releases)
 2. Install the agent using the SignalFx Helm chart. Firstly, add the SignalFx Helm chart repository to Helm.
    ```
    helm repo add signalfx https://dl.signalfx.com/helm-repo
