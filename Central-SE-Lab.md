@@ -189,13 +189,20 @@ In the SignalFX UI, go to Infrastructure, Hosts and make sure you see your multi
     time="2020-03-15T11:30:29Z" level=info msg="Starting K8s API resource sync"
     ```
 
-6. In the SignalFx UI, got to _**Dashboards → Kubernetes**_ and open the K8s Clusters dashboard to ensure metrics are being sent. (Might take up to 5 minutes for these charts to update as they are 5 minute resolution charts).
+6. In the SignalFx UI, goto _**INFRASTRUCTURE → Kubernetes Navigator → Cluster Map**_ and open the Kubernetes Navigator Cluster Map to ensure metrics are being sent. 
 
-![K8S Clusters Dashboard Link](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters.png)
+![Selecting the Kubernetes Navigator Map](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-select-kubenetes-map.jpg)
 
-7. Use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP`
+Validate that your cluster is discovered and shown (In a workshop you can see many more clusters) by searching for `[YOUR-INITIALS]-SFX-WORKSHOP`:
 
-![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l4-k8s-clusters-filter.png)
+![Find Your Cluster](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-All-clusters.jpg)
+
+7. If there are many clusters you can use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP` or do this by clicking on the blue cross ![blue cross](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-blue-cross.jpg) after selecting your cluster with your mouse. 
+![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-Selecting-K3-cluster.jpg)
+
+8. To examine the health of your cluster, open the side bar by clicking on the ![side bar button](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-sidebar-button.jpg) button to open the Metrics side bar. Once it is open, you can use the slider on the side to explore the various charts relevant to your cluster/node: Cpu%, Mem%, Network in & out. Events and Container list.
+
+![side bar metrics](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-explore-metrics.jpg)
 
 ---
 
