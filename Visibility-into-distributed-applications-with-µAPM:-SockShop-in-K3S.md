@@ -83,4 +83,26 @@ kubectl run --generator=run-pod/v1 load-test --rm -i --tty --image weaveworksdem
 
 The parameter `-c` controls the amount of concurrent clients and `-r` the amount of requests sent. To apply continuous load just set `-r` to some higher number.
 
-## Step 4: Visualize application behaviour
+## Step 4: Visualize and analyze trace data
+
+1. Navigate to µAPM (*not* µAPM PG) and select Monitoring, then ensure you have selected your environment from the dropdown at the top, you should see something like this:
+
+![µAPM Monitoring](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m2-monitoring.png)
+
+2. Explore the User Interface: Review an automatically generated Service Dashboard.
+
+![µAPM Service Dashboard](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m2-service.png)
+
+How do you correlate Service performance with Infrastructure?
+
+3. Troubleshoot a service. Let's stress the sock shop a bit. Increase the amount of clients running for the load test to something ludicrous (40+ seems to do the trick). What happens with the services? Troubleshoot a service with a higher error rate. Also review the service dependencies.
+
+![µAPM Service Dashboard](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m2-troubleshoot.png)
+
+![µAPM Service Dashboard](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m2-deps.png)
+
+3. Look at individual traces and span performance.
+
+![µAPM Service Dashboard](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m2-waterfall.png)
+
+![µAPM Service Dashboard](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m2-spanperf.png)
