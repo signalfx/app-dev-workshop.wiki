@@ -1,11 +1,11 @@
 ## Summary of this lab:
-* Create a Detector for one of you charts
+* Create a Detector from one of you charts
 * ...
 ---
-## Step 1: Create a Detector fron one of your charts
+## Step 1: Create a Detector from one of your charts
 Logon to your account in SignalFx, and click on DASHBOARDS in the menu.
 
-In DASHBOARDS click on your dashboard group (the one with your email address) and then on the dashboard name where the chart you created in the previous lab resides.
+In **DASHBOARDS** click on your dashboard group (the one with your email address) and then on the dashboard name where the chart you created in the previous lab resides.
 
 OR 
 
