@@ -9,12 +9,44 @@ _To check if you have an organisation with µAPM enabled, just login to SignalFx
 
 To deploy the Sock Shop application into K3s apply the deployment
 
-**Input**
+**Input**:
 
 ```
 cd apm/sockshop
 kubectl create ns sock-shop
 kubectl apply -f k8s/complete-demo.yaml
+```
+
+**Output**:
+
+```
+namespace/sock-shop created
+deployment.apps/carts-db created
+service/carts-db created
+deployment.apps/carts created
+service/carts created
+deployment.apps/catalogue-db created
+service/catalogue-db created
+deployment.apps/catalogue created
+service/catalogue created
+deployment.apps/front-end created
+service/front-end created
+deployment.apps/orders-db created
+service/orders-db created
+deployment.apps/orders created
+service/orders created
+deployment.apps/payment created
+service/payment created
+deployment.apps/queue-master created
+service/queue-master created
+deployment.apps/rabbitmq created
+service/rabbitmq created
+deployment.apps/shipping created
+service/shipping created
+deployment.apps/user-db created
+service/user-db created
+deployment.apps/user created
+service/user created
 ```
 
 ## Step 2: Take Sock Shop for a test drive
