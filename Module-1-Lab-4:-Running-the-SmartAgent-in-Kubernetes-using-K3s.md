@@ -120,7 +120,8 @@ If you have been given access to the workshop instance on AWS Ec2, please follow
 
 ***
 
-Validate that your cluster is discovered and shown (In a workshop you can see many more clusters) by finding your cluster by searching for `YOUR-INITIALS]-SFX-WORKSHOP`:
+   Validate that your cluster is discovered and shown (In a workshop you can see many more clusters) by finding    
+   your cluster by searching for `[YOUR-INITIALS]-SFX-WORKSHOP`:
 
 ![Find Your Cluster](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-All-clusters.jpg)
 
@@ -129,7 +130,9 @@ Validate that your cluster is discovered and shown (In a workshop you can see ma
 8. If there are many clusters you can use the dashboard filter to narrow down to your K8s cluster e.g. `kubernetes_cluster: [YOUR-INITIALS]-SFX-WORKSHOP` or do this by clicking on the blue cross ![blue cross](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-blue-cross.jpg) after selecting your cluster with your mouse. 
 ![K8S Clusters Filter](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-Selecting-K3-cluster.jpg)
 
-9. To examine the health of your cluster, open the side bar by clicking on the ![side bar button](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-sidebar-button.jpg) button to open the Metrics side bar. Once it is open, you can use the slider on the side to explore the various charts relevant to your cluster/node: Cpu%, Mem%, Network in & out. Events and C/k3ontainer list.
+9. To examine the health of your cluster, open the side bar by clicking on the ![side bar button](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-sidebar-button.jpg) button to open
+   the Metrics side bar. Once it is open, you can use the slider on the side to explore the various charts 
+   relevant to your cluster/node: Cpu%, Mem%, Network in & out. Events and Container list.
 
 ![side bar metrics](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-explore-metrics.jpg)
 
@@ -145,7 +148,19 @@ Validate that your cluster is discovered and shown (In a workshop you can see ma
    ```
    kubectl create configmap nginxconfig --from-file=nginx.conf
    ```
+   Verify the number of pods running in the SignalFx UI by selecting the **WORKLOADS** tab
+   This should give you an overview of the workloads on your cluster.
+![Workload Agent](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-workload-list-agent.jpg)
 
+  Note the single agent container running per node among the default Kubernetes pods. This single 
+  container will monitor all the pods and services being deployed on this node!
+
+  Now switch back to the default cluster node view by selecting  the **MAP** tab and select your cluster again.
+  
+***
+
+   Continue the workshop in your shell with the next steps:
+ 
 3. Create the NGINX deployment
    ```
    kubectl create -f nginx-deployment.yaml
@@ -154,6 +169,17 @@ Validate that your cluster is discovered and shown (In a workshop you can see ma
 4. Validate the deployment has been successful and that the NGINX pods are running. If you have the SignalFx
    UI open you should see new Pods being started and containers being deployed. It should only take around 20
    seconds for the pods to transition into a Running state.
+   In the SignalFx UI you should have a cluster that looks like below:
+
+![back to Cluster](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-back-cluster.jpg)
+
+   If you select the **WORKLOADS** tab again you should now see that there is a new replica set and a deployment 
+   added for the NGINX deployment:
+![NGINX loaded](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l4-NGINX-loaded.jpg)
+
+***
+
+   Let's validate this in your shell as well, before creating load on you system:
 
    **Input:**
    ```
@@ -200,7 +226,7 @@ Validate that your cluster is discovered and shown (In a workshop you can see ma
    
    **Input:**
    ```
-   ab -n1000 -c20 http://<INSERT_IP_ADDRESS>/
+   ab -n1000 -c20 http://<INSERT_NGINX_IP_ADDRESS>/
    ```
 
    **Output:** 
@@ -231,7 +257,7 @@ Validate that your cluster is discovered and shown (In a workshop you can see ma
    ```
    multipass delete --purge [YOUR-INITIALS]-k3s
    ```
-
+﻿﻿﻿If you are using a workshop instance on EC2 please ignore the previous instruction.
 ---
 
 Once you are finished please proceed to [Lab 5: Monitoring as Code with Detectors](https://github.com/signalfx/app-dev-workshop/wiki/Module-1-Lab-5:-Monitoring-as-Code-with-Detectors)
