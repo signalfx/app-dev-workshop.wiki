@@ -283,12 +283,13 @@ Validate that your cluster is discovered and shown (In a workshop you can see ma
 
 ## Step 7: Run a benchmark test to create metrics and confirm them streaming into SignalFx!
 
-1. Using the NGINX IP address reported from **Step #6** above, use Apache Benchmark (`ab`) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times to generate some metrics!
+1. Using the NGINX Cluster-IP address reported from **Step #6** above, use Apache Benchmark (`ab`) to create some traffic to light up your SignalFx NGINX dashboard. Run this a couple of times to generate some metrics!
 
     **Input:**
 
     ```
-    ab -n1000 -c20 http://<INSERT_IP_ADDRESS>/
+    NGX_ENDPOINT=$(kubectl get svc nginx -o jsonpath='{.spec.clusterIP}')
+    ab -n1000 -c20 http://${NGX_ENDPOINT}/
     ```
 
     **Output:** 
