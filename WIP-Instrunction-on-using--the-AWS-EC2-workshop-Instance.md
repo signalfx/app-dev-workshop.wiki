@@ -1,12 +1,12 @@
-## Summary of this wikipage:
-* Use AWS ECw to deploy a ubuntu server prebuild for the work shop.
+## Summary of this wiki page:
+* Use AWS EC2 to deploy a Ubuntu server prebuild for the work shop.
 * Explain the extra steps needed to  run the workshop on this instance
 
 ***
 
 ## * Step 1 Starting the workshop instance
      
-Login into you AWS account using the [AWS console](https://signin.aws.amazon.com)
+Login into your AWS account using the [AWS console](https://signin.aws.amazon.com) and go to the EC2 service page
 
 Currently only in AWS Frankfurt
 Instance ID ls
