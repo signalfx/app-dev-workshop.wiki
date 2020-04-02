@@ -315,7 +315,7 @@ Validate that your cluster is discovered and shown (In a workshop you can see ma
 
 ## Cleaning up
 
-1. Once you are done with all modules of the workshop `exit` from the Multipass instance you are in and get back to your system command prompt and enter the following to delete the Multipass instance (replace `[YOUR-INITIALS]` with the ones you used in **Step #1.3**):
+1. Once you are done with *all* modules of the workshop and no longer need your instance `exit` from the Multipass instance you are in and get back to your system command prompt and enter the following to delete the Multipass instance (replace `[YOUR-INITIALS]` with the ones you used in **Step #1.3**):
 
     ```
     multipass delete --purge [YOUR-INITIALS]-k3s
