@@ -45,9 +45,16 @@
 
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-6.jpg)
 
-   You can find the category count inside the 4 red boxes below the graphs, the entitlement is shown
-   in red above each graph, The graph will also show you how you are currently doing.
-   on the right side in teh red box you see information about your organizations and entitlement duration.
-   on your screen your looking at the actual information form the workshop organization
+   You can find the category count inside the 4 red boxes below the graphs and the entitlement is shown
+   in red above each graph. The graph will also show you how much you are consuming at this point in time.
+   In the bottom chart, you can see the usage per category for the current period (shown in the 
+   drop-down box on the top right of the chart.) The blue line marked Average usage indicates what 
+   SignalFx will use to calculate your average usage for the period. 
 
+   **Note:** As you can see from the screenshot, SignalFx does not use High water mark or p95% for cost  
+   calculation but the actual average usage, allowing you do performance testing or Blue/Green style deployments 
+   etc. etc. without risk of overage charges.  
+
+   The Red box on the right  shows you information about your organizations and entitlement duration.
+   
 3. 4
