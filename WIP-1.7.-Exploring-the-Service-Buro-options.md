@@ -7,7 +7,7 @@
 
 ---
 
-## Step 1: Let's see what we've used!
+## Step 1: Let's see what has been created!
 
 1. To see who is registered and what is being build inside your organization, right click on the *settings* icon on the top right of the SignalFx UI,
 ![Settings Icon](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-1.jpg)
@@ -24,6 +24,6 @@
 ***
 
 ## Step 2: Let's see what we've spend!
-1. If you want to see what your spend is agains your contract please select the  *settings* icon on the top right of the SignalFx UI,
+1. If you want to see what your spend is against your contract you can either select the  *settings* icon on the top right of the SignalFx UI agin,
 ![Settings Icon](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-1.jpg)
- but this timeFrom the drop down, select the **Organizations Settings → Usage and....**
+ but this time select the **Organizations Settings → Usage and....**
