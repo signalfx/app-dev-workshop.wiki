@@ -51,10 +51,11 @@
    drop-down box on the top right of the chart.) The blue line marked Average usage indicates what 
    SignalFx will use to calculate your average usage for the period. 
 
-   **Note:** As you can see from the screenshot, SignalFx does not use High water mark or p95% for cost  
-   calculation but the actual average usage, allowing you do performance testing or Blue/Green style deployments 
-   etc. etc. without risk of overage charges.  
+   **Note:** As you can see from the screenshot, SignalFx does not use High water mark or p95% for 
+   cost calculation but the actual average usage, allowing you do performance testing 
+   or Blue/Green style deployments etc. etc. without risk of overage charges.  
 
    The Red box on the right  shows you information about your organizations and entitlement duration.
    
-3. 4
+3.  You can change the category type by the drop down on the top left of the chart.
+    Please take a minute to explore the different categories and their usage.
