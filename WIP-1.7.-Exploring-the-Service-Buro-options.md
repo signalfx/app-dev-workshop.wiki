@@ -41,7 +41,8 @@
 2. You should see a screen similar like the one below  that will give you an overview of the current usage, 
    the average usage  and your entitlement per category : Nodes, Containers, Customer Metrics and 
    High Resolution Metrics.  
-   For more information on what these are please read [ Billing and Usage information](https://docs.signalfx.com/en/latest/admin-guide/usage.html#viewing-billing-and-usage-information) 
+   For more information on what these are please read [ Billing and Usage information](https://docs.signalfx.com/en/latest/admin-guide/usage.html#viewing-billing-and-usage-information)
+ 
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-6.jpg)
 
    You can find the category count inside the 4 red boxes below the graphs and your entitlement 
