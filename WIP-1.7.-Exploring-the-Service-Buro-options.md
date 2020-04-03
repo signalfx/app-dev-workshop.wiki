@@ -73,4 +73,12 @@
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-9.jpg)
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-10.jpg)
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-11.jpg)
+
+***
+
+## Step 4: Let's control a teams usage!
+1. m
+
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-13.jpg)
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-12.jpg)
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-12.jpg)
