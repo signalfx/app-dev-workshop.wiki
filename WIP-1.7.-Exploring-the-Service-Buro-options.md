@@ -45,7 +45,7 @@
  
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-6.jpg)
 
-   You can find the category count inside the 4 red boxes below the graphs and your entitlement 
+3. You can find the category count inside the 4 red boxes below the graphs and your entitlement 
    per catagory is shown in red above each graph. 
    The graph will also show you how much you are consuming at this point in time.
    
@@ -60,5 +60,10 @@
 
    The Red box on the right  shows you information about your organizations and entitlement duration.
    
-3.  You can change the category type by the drop down on the top left of the chart.
+4.  You can change the category type by the drop down on the top left of the chart.
     Please take a minute to explore the different time periods & categories and their usage.
+
+***
+
+## Step 3: Let's see our teamwork!
+1. most organization will devide theri users in terams, where a team will
