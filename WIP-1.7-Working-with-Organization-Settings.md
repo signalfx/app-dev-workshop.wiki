@@ -17,9 +17,9 @@
    
 ![Organization overview](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-3.jpg)
 
-  On the right, you will see a list of registered users (blurred in the above screenshot), and the various 
-  charts that show you the number of registered users, chart's and dashboards created and growth trends,
-  Take a minute to explore the various charts in the Organization over view of the workshop instance.
+2. On the right, you will see a list of registered users (blurred in the above screenshot), and the various 
+   charts that show you the number of registered users, chart's and dashboards created and growth trends,
+   Take a minute to explore the various charts in the Organization over view of the workshop instance.
 
 ***
 
