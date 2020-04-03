@@ -42,14 +42,16 @@
    the average usage  and your entitlement per category : Nodes, Containers, Customer Metrics and 
    High Resolution Metrics.  
    For more information on what these are please read [ Billing and Usage information](https://docs.signalfx.com/en/latest/admin-guide/usage.html#viewing-billing-and-usage-information) 
-
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-6.jpg)
 
-   You can find the category count inside the 4 red boxes below the graphs and the entitlement is shown
-   in red above each graph. The graph will also show you how much you are consuming at this point in time.
+   You can find the category count inside the 4 red boxes below the graphs and your entitlement 
+   per catagory is shown in red above each graph. 
+   The graph will also show you how much you are consuming at this point in time.
+   
    In the bottom chart, you can see the usage per category for the current period (shown in the 
-   drop-down box on the top right of the chart.) The blue line marked Average usage indicates what 
-   SignalFx will use to calculate your average usage for the period. 
+   drop-down box on the top right of the chart.) 
+   The blue line marked _Average usage_ indicates what SignalFx will use to calculate your average usage 
+   for the current period. 
 
    **Note:** As you can see from the screenshot, SignalFx does not use High water mark or p95% for 
    cost calculation but the actual average usage, allowing you do performance testing 
@@ -58,4 +60,4 @@
    The Red box on the right  shows you information about your organizations and entitlement duration.
    
 3.  You can change the category type by the drop down on the top left of the chart.
-    Please take a minute to explore the different categories and their usage.
+    Please take a minute to explore the different time periods & categories and their usage.
