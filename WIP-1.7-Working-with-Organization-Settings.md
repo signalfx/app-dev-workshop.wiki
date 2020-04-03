@@ -24,6 +24,6 @@
 ***
 
 ## Step 2: Let's see what we've spend!
-1. Again select the  *settings* icon on the top right of the SignalFx UI,
+1. If you want to see what your spend is agains your contract please select the  *settings* icon on the top right of the SignalFx UI,
 ![Settings Icon](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-1.jpg)
- From the drop down, select the **Organizations Settings → 
+ but this timeFrom the drop down, select the **Organizations Settings → Usage and....**
