@@ -66,4 +66,11 @@
 ***
 
 ## Step 3: Let's see our teamwork!
-1. most organization will devide theri users in terams, where a team will
+1. most organization will devide theri users in terams, where a team will..
+
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-7.jpg)
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-8.jpg)
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-9.jpg)
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-10.jpg)
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-11.jpg)
+![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-12.jpg)
