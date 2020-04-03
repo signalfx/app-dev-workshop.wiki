@@ -34,7 +34,7 @@
 
 ![Left pane](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-4.jpg)
 
-   Given this will recalculate the usage across your organization you will see a spinning ![Spinner wait](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/m1-l7-5.jpg)
+   Given this will recalculate the usage across your organization you will see a spinning ![Spinner wait](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-5.jpg)
     
 ***
 
