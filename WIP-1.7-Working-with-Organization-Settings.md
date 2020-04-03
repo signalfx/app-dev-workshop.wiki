@@ -15,7 +15,7 @@
    From the drop down, select the **Organizations Settings → Organization Overview** tab, this will provide 
    you with the following dashboard that shows you how your SignalFx organization is being used:
    
-![Organization overview](![](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-3.jpg)
+![Organization overview](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-3.jpg)
 
   On the right, you will see a list of registered users (blurred in the above screenshot), and the various 
   charts that show you the number of registered users, chart's and dashboards created and growth trends,
