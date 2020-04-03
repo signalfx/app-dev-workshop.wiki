@@ -9,7 +9,7 @@
 
 ## Step 1: Let's see what we've used!
 
-1. Right click on the *settings* icon on the top right of the SignalFx UI,
+1. To see who is registered and what is being build inside your organization, right click on the *settings* icon on the top right of the SignalFx UI,
 ![Settings Icon](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-1.jpg)
    (It may also look like this ![gray user icon](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-2.jpg) ).
    From the drop down, select the **Organizations Settings → Organization Overview** tab, this will provide 
