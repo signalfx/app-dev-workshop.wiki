@@ -39,10 +39,15 @@
 ***
 
 2. You should see a screen similar like the one below  that will give you an overview of the current usage, 
-   the average usage  and your entitlement per catagory : Nodes, Containers, Customer Metrics and 
+   the average usage  and your entitlement per category : Nodes, Containers, Customer Metrics and 
    High Resolution Metrics.  
    For more information on what these are please read [ Billing and Usage information](https://docs.signalfx.com/en/latest/admin-guide/usage.html#viewing-billing-and-usage-information) 
 
 ![Billing and Usage](https://github.com/signalfx/app-dev-workshop/blob/master/screenshots/M1-l7-6.jpg)
 
-   xyz
+   You can find the category count inside the 4 red boxes below the graphs, the entitlement is shown
+   in red above each graph, The graph will also show you how you are currently doing.
+   on the right side in teh red box you see information about your organizations and entitlement duration.
+   on your screen your looking at the actual information form the workshop organization
+
+3. 4
